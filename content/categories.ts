@@ -1,0 +1,53 @@
+import { href } from "@/lib/routes";
+import type { ProductCategory } from "@/lib/types";
+
+export const categories: Record<
+  ProductCategory,
+  {
+    key: ProductCategory;
+    name: string;
+    href: string;
+    eyebrow: string;
+    title: string;
+    intro: string;
+    text: string;
+    linkLabel: string;
+    image: string;
+  }
+> = {
+  heaters: {
+    key: "heaters",
+    name: "Heaters",
+    href: href.heaters(),
+    eyebrow: "Electric outdoor heaters",
+    title: "Heaters for every kind of outdoor space.",
+    intro:
+      "Compare profiles, mounting options and capacities across our electric infrared heaters, each hand-built in the USA. Filter by how and where you need to mount.",
+    text: "Compare heater profiles, mounting options, and coverage for your space.",
+    linkLabel: "Explore heaters",
+    image: "Image: heater mounted over an outdoor dining table",
+  },
+  controls: {
+    key: "controls",
+    name: "Controls",
+    href: href.controls(),
+    eyebrow: "Heating controls",
+    title: "Control the heat. Enjoy the evening.",
+    intro:
+      "From a single switch to zoned systems that connect with your smart home, choose how your outdoor heating is run.",
+    text: "Adjust heat in a single area or manage several zones independently.",
+    linkLabel: "Compare controls",
+    image: "Image: wall control beside a patio door",
+  },
+  automotive: {
+    key: "automotive",
+    name: "Automotive",
+    href: href.automotive(),
+    eyebrow: "Automotive equipment",
+    title: "Infrared heat for the shop floor.",
+    intro: "Electric infrared equipment for paint curing, shop comfort and detailing, directed where the work happens.",
+    text: "Equipment for paint curing, shop comfort, and detailing.",
+    linkLabel: "Explore automotive",
+    image: "Image: infrared curing stand beside a car",
+  },
+};
