@@ -153,7 +153,7 @@ function View({ values, onChange }: { values: UrlValues; onChange: (next: UrlVal
         variant="simple"
         breadcrumbPath={href.library()}
         title="Technical Library"
-        body={<p>Installation guides, specification sheets, model files and wiring diagrams for Infratech products.</p>}
+        body={<p>Installation guides, specification sheets, model files, and wiring diagrams for Infratech products.</p>}
       >
         <form role="search" onSubmit={(e) => e.preventDefault()} className="mt-8">
           <label htmlFor="library-search" className="mb-2 block text-sm font-medium">
@@ -166,7 +166,7 @@ function View({ values, onChange }: { values: UrlValues; onChange: (next: UrlVal
               type="search"
               value={query}
               onChange={(e) => commit({ q: e.target.value })}
-              placeholder="Search by model, series or document"
+              placeholder="Search by model, series, or document"
               className="min-h-14 w-full border border-ink bg-white pl-12 pr-4 placeholder:text-muted"
             />
           </div>

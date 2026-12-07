@@ -39,7 +39,19 @@ function PlanDrawing() {
   );
 }
 
-export function DesignAssistPromo({ code, series }: { code: string; series?: string }) {
+export function DesignAssistPromo({
+  code,
+  series,
+  title = "Plan the heat around your space.",
+  text = "See where heaters work best for seating, dining, and gathering areas in your layout.",
+  label = "Try Design Assist",
+}: {
+  code: string;
+  series?: string;
+  title?: string;
+  text?: string;
+  label?: string;
+}) {
   return (
     <Section code={code} name="Design Assist promo" tone="panel">
       <div className="grid items-center gap-8 lg:grid-cols-12 lg:gap-6">
@@ -58,10 +70,10 @@ export function DesignAssistPromo({ code, series }: { code: string; series?: str
         </figure>
         <div className="lg:col-span-4 lg:col-start-9">
           <p className="mb-3 text-sm font-medium text-muted">Design Assist</p>
-          <h2 className="h2">Plan the heat around your space.</h2>
-          <p className="mt-3">Explore heater placement around the seats and work areas in your layout.</p>
+          <h2 className="h2">{title}</h2>
+          <p className="mt-3">{text}</p>
           <ButtonLink href={href.designAssist({ series })} className="mt-6">
-            Design Your Space
+            {label}
           </ButtonLink>
         </div>
       </div>

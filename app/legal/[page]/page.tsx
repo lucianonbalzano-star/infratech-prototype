@@ -22,6 +22,7 @@ export default async function Page({ params }: Props) {
       path={href.legal(slug)}
       title={page.title}
       intro="Placeholder text for the prototype. Final wording comes from legal review."
+      closing="legal"
       sections={page.sections.map(([title, text]) => ({ title, text: [text] }))}
     />
   );

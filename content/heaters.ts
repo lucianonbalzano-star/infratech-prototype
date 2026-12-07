@@ -61,13 +61,13 @@ export const heaters: Heater[] = [
     section: { height: "6 1/2 in", depth: "4 3/4 in" },
     detail: {
       eyebrow: "SL-Series · Surface mount",
-      title: "A slim profile for your outdoor space.",
-      body: "Keep warmth close to the table with a discreet surface-mounted heater. Confirm the right capacity, mounting height and control with our team.",
+      title: "Slim profile, generous warmth.",
+      body: "Mounted discreetly above the table, the SL-Series keeps guests warm through every course. Our team is here to help you choose the right capacity, mounting height, and controls.",
       overview:
-        "SL-Series is an electric infrared heater with a narrow body and a single element. It directs heat toward seats and work areas from a ceiling, wall or pole, and each one is hand-built in the USA.",
+        "The SL-Series is an electric infrared heater with a narrow body and a single element. It directs heat toward seats and work areas from a ceiling, wall or pole, and each one is hand-built in the USA.",
       features: features(
         "SL-Series",
-        "Mount it under a ceiling, on a wall, on a pole or suspended from a high ceiling with the matching accessory.",
+        "Mount it under a ceiling, on a wall, on a pole, or suspended from a high ceiling with the matching accessory.",
         "Choose a powder-coated finish and fascia that sit comfortably with the beams and trim around it.",
         "Pick the capacity that suits the seating area, mounting height and exposure.",
         "The narrow body keeps the ceiling line calm while the elements give a soft visible glow.",

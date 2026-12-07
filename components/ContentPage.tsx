@@ -27,7 +27,7 @@ export function ContentPage({
   intro: string;
   ctas?: Cta[];
   sections: ContentSection[];
-  closing?: "default" | "pro" | "commercial" | "none";
+  closing?: "default" | "pro" | "commercial" | "support" | "legal" | "none";
 }) {
   const code = (index: number) => `S${String(index + 2).padStart(2, "0")}`;
   return (

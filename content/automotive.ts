@@ -53,8 +53,8 @@ export const automotive: AutomotiveProduct[] = [
     detail: {
       eyebrow: "Mobile Curing Stand · Rolling stand",
       title: "Bring curing heat to the panel.",
-      body: "Roll the heater to the repair and set the distance. Confirm the process with your coating supplier.",
-      overview: "An electric infrared stand that directs heat at a panel or repair area, so you can cure where the work is.",
+      body: "Roll the heater to the repair and set the distance. Your coating supplier can confirm cure times and distances for each product.",
+      overview: "The Mobile Curing Stand directs infrared heat at a panel or repair area, so you can cure right where the work is.",
       features: features("Mobile Curing Stand", "Adjustable height and angle on a rolling base.", "A durable shop finish.", "Outputs for spot repairs through full panels.", "Moves between bays without fixed wiring runs."),
     },
   },

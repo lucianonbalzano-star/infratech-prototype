@@ -19,8 +19,8 @@ export const metadata: Metadata = { title: "Professionals" };
 const support = [
   { title: "Specification support", text: "Help selecting series, capacity, mounting and finish.", href: href.expert({ audience: "trade" }) },
   { title: "Design Assist portal", text: "Try heater positions and share a project summary.", href: href.designAssist() },
-  { title: "Technical support", text: "Answers with the model and document in view.", href: href.contactSupport() },
-  { title: "Training and programs", text: "Courses, Lunch & Learn and trade programs.", href: href.continuingEducation() },
+  { title: "Technical support", text: "Product-specific answers, backed by the right technical documents.", href: href.contactSupport() },
+  { title: "Training and programs", text: "Courses, Lunch & Learn sessions, and trade programs that keep your team current.", href: href.continuingEducation() },
 ];
 
 const education = [
@@ -75,7 +75,7 @@ export default function ProfessionalsPage() {
             <li key={role.slug}>
               <Link href={href.role(role.slug)} className="group flex h-full flex-col justify-between gap-6 border border-line p-4 hover:border-ink">
                 <span>
-                  <span className="h3 block">{role.name}</span>
+                  <span className="h3 block">{role.name.charAt(0) + role.name.slice(1).toLowerCase()}</span>
                   <span className="mt-2 block text-sm text-muted">{role.cardText}</span>
                 </span>
                 <ArrowRight aria-hidden className="size-4" />
@@ -86,7 +86,7 @@ export default function ProfessionalsPage() {
       </Section>
 
       <Section code="S03" name="How we support professionals" tone="panel">
-        <h2 className="h2 mb-8">How we support professionals</h2>
+        <h2 className="h2 mb-8">Support for every stage of your project</h2>
         <ul className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
           {support.map((item) => (
             <li key={item.title}>
@@ -101,7 +101,7 @@ export default function ProfessionalsPage() {
       </Section>
 
       <Section code="S04" name="Product performance teaser" note="values illustrative">
-        <SectionHeader title="Performance you can specify." link={{ label: "See product performance", href: href.productPerformance() }} />
+        <SectionHeader title="Performance you can specify" link={{ label: "See product performance", href: href.productPerformance() }} />
         <ul className="grid gap-6 md:grid-cols-3">
           {performanceFigures.map((figure) => (
             <li key={figure.label} className="border-t border-ink pt-4">
@@ -173,7 +173,7 @@ export default function ProfessionalsPage() {
       </Section>
 
       <Section code="S09" name="Projects carousel" tone="panel">
-        <ProjectsCarousel title="See how others put warmth to work." />
+        <ProjectsCarousel title="See warmth in every setting." />
       </Section>
 
       <ClosingCTA code="S10" variant="pro" />

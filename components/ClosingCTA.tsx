@@ -4,7 +4,7 @@ import { ButtonLink, Section } from "@/components/ui";
 
 type Props = {
   code: string;
-  variant?: "default" | "commercial" | "pro";
+  variant?: "default" | "commercial" | "pro" | "support" | "legal";
   title?: string;
   text?: string;
   primary?: Cta;
@@ -14,13 +14,13 @@ type Props = {
 const variants = {
   default: {
     title: "Let's work out the right heat for your space.",
-    text: "You can start with a few details. You don't need to choose a heater or know your electrical requirements first.",
+    text: "Tell us about your project, and we'll take it from there, including the heater and the electrical requirements.",
     primary: { label: "Request a free heating plan", href: href.freeHeatingPlan() },
     secondary: { label: "Talk to our team", href: href.expert() },
   },
   commercial: {
     title: "Let's work out the right heat for your venue.",
-    text: "Tell us how your outdoor space runs today. Our commercial team will help you plan coverage and review the investment.",
+    text: "Tell us about your seating, your busiest nights, and the evenings you'd like back. Our commercial team will help you plan the coverage and the investment.",
     primary: { label: "Talk to our commercial team", href: href.expert({ audience: "commercial" }) },
     secondary: { label: "Review the investment", href: href.roiReview() },
   },
@@ -28,14 +28,26 @@ const variants = {
     title: "Specify the right heat for your next project.",
     text: "Bring us drawings, dimensions, or an early idea. We can help with placement, controls, and documentation.",
     primary: { label: "Talk to our team", href: href.expert({ audience: "trade" }) },
-    secondary: { label: "Start your specification", href: href.designAssist() },
+    secondary: { label: "Start a project with Design Assist", href: href.designAssist() },
+  },
+  support: {
+    title: "Still need help?",
+    text: "Our support team can walk you through your model, your warranty, or a repair.",
+    primary: { label: "Contact support", href: href.contactSupport() },
+    secondary: { label: "Browse common questions", href: href.faq() },
+  },
+  legal: {
+    title: "Questions about your information?",
+    text: "Our team is happy to explain how we collect, use, and protect your details.",
+    primary: { label: "Contact us", href: href.expert() },
+    secondary: undefined,
   },
 } as const;
 
 export function ClosingCTA({ code, variant = "default", title, text, primary, secondary }: Props) {
   const base = variants[variant];
   const first = primary ?? base.primary;
-  const second = secondary ?? base.secondary;
+  const second: Cta | undefined = secondary ?? base.secondary;
   return (
     <Section code={code} name="Closing CTA" tone="panel">
       <div className="flex flex-col gap-8 lg:flex-row lg:items-center lg:justify-between">
@@ -45,9 +57,11 @@ export function ClosingCTA({ code, variant = "default", title, text, primary, se
         </div>
         <div className="flex flex-col gap-3 sm:flex-row lg:shrink-0">
           <ButtonLink href={first.href}>{first.label}</ButtonLink>
-          <ButtonLink href={second.href} variant="secondary">
-            {second.label}
-          </ButtonLink>
+          {second && (
+            <ButtonLink href={second.href} variant="secondary">
+              {second.label}
+            </ButtonLink>
+          )}
         </div>
       </div>
     </Section>

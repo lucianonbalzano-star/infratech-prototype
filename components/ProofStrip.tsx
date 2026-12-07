@@ -1,6 +1,6 @@
 import { IllustrativeTag, cx } from "@/components/ui";
 
-export const defaultProof = ["Hand-built in the USA", "Residential & commercial applications", "3-year warranty"];
+export const defaultProof = ["Hand-built in the USA", "50+ years of experience", "3-year warranty"];
 
 export function ProofStrip({ items = defaultProof, className }: { items?: string[]; className?: string }) {
   return (

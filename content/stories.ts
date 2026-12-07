@@ -29,10 +29,10 @@ const story = (
 
 export const stories: Story[] = [
   story("dinner-outside-on-a-cool-night", "homeowner", "2026-11-12", 4,
-    "How a sample household planned heat around the family table.", ["sl-series", "w-wd-series"], [
-      ["The table came first", "The family wanted to stay outside after the meal. Planning started with where people sit, not where a heater might fit."],
-      ["Two zones, one patio", "Separate controls let the dining area run while the lounge stays off."],
-      ["What they would check again", "Mounting height and wind from the open side shaped the final positions."],
+    "How a sample household planned heat around the dining table, so dinner could run long past sunset.", ["sl-series", "w-wd-series"], [
+      ["The table came first", "The goal was to stay outside long after the meal, even as the air turned cool. Planning started at the table, where people sit and linger, and the heaters were placed around it."],
+      ["Two zones, one patio", "Separate controls let them warm the dining area for dinner and leave the lounge off until later in the evening, so the heat follows the way the night unfolds."],
+      ["What shaped the final plan", "Mounting height and the wind from the open side made the biggest difference. Both shaped where the heaters ended up, and both are worth checking early in any patio plan."],
     ]),
   story("a-pergola-that-works-after-dark", "homeowner", "2026-10-03", 3,
     "A concept pergola where lighting and heating were planned together.", ["motif-collection", "sl-series"], [
@@ -50,7 +50,7 @@ export const stories: Story[] = [
       ["Simple for staff", "Labeled zones mean anyone on shift can run the system."],
     ]),
   story("how-to-choose-a-mounting-option", "guides", "2026-07-15", 6,
-    "Ceiling, recessed, wall, drop pole, floor pole or coastal.", ["sl-series", "c-cd-series", "w-wd-series"], [
+    "What to consider for ceiling, recessed, wall, pole, and coastal installations.", ["sl-series", "c-cd-series", "w-wd-series"], [
       ["Look at the structure", "A covered patio offers ceiling and recessed options. An open terrace points toward walls and poles."],
       ["Check the height", "Mounting height changes the footprint and how the warmth feels."],
       ["Consider the air", "Near salt water, ask about the Marine UpGrade in 316 stainless steel."],

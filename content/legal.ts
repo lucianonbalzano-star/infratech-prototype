@@ -7,7 +7,7 @@ export const legalPages: Record<LegalSlug, { title: string; sections: [string, s
     sections: [
       ["Information we collect", "This section will describe the details collected through forms and site use."],
       ["How we use it", "This section will describe how requests are answered and records are kept."],
-      ["Your choices", "This section will describe how to review, correct or delete your information."],
+      ["Your choices", "This section will describe how to review, correct, or delete your information."],
     ],
   },
   terms: {

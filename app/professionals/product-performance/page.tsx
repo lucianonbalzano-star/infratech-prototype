@@ -16,14 +16,14 @@ export default function Page() {
       path="/professionals/product-performance"
       eyebrow="Technical guidance"
       title="Know how the heat performs."
-      intro="How electric infrared heating works, what coverage to expect and the references to check before you specify."
+      intro="How electric infrared heating works, what coverage to expect, and the references to check before you specify."
       closing="pro"
       sections={[
         {
           title: "How infrared heat works",
           text: [
             "An electric element gives off infrared energy that travels in a straight path and warms the people and surfaces it reaches, rather than the air in between.",
-            "Mounting height, distance, angle and wind change how comfortable a seat feels. The elements give a soft visible glow when on.",
+            "Mounting height, distance, angle, and wind change how comfortable a seat feels. The elements give a soft visible glow when on.",
           ],
         },
         {
@@ -66,7 +66,7 @@ export default function Page() {
             <ul className="grid gap-4 sm:grid-cols-3">
               {certifications.map((item) => (
                 <li key={item.mark} className="border border-line bg-white p-4">
-                  <p className="h3">{item.mark} listing <IllustrativeTag /></p>
+                  <p className="h3">{item.mark} {item.mark === "CE" ? "marking" : "listing"} <IllustrativeTag /></p>
                   <p className="mt-2 text-sm text-muted">{item.text}</p>
                 </li>
               ))}
@@ -76,7 +76,7 @@ export default function Page() {
         {
           title: "Durability and serviceability",
           text: [
-            "Heaters are hand-built in the USA for outdoor service, with a Marine UpGrade in 316 stainless steel for coastal sites.",
+            "Heaters are hand-built in the USA for year-round outdoor use, with a Marine UpGrade option in 316 stainless steel for coastal sites.",
             "Replacement parts and technical support help keep installed systems running.",
           ],
         },

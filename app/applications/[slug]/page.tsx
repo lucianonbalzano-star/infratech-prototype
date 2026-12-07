@@ -37,14 +37,14 @@ export default async function ApplicationPage({ params }: Props) {
         image={`Image: ${app.name.toLowerCase()} guests enjoying a heated space at dusk`}
         ctas={[
           { label: `Plan your ${app.space}`, href: href.designAssist() },
-          { label: commercial ? "Talk to our commercial team" : "Talk to an expert", href: href.expert({ audience, from: app.slug }) },
+          { label: commercial ? "Talk to our commercial team" : "Talk to our team", href: href.expert({ audience, from: app.slug }) },
         ]}
       />
 
       <Section code="S02" name={`How infrared heat feels ${app.feelsAt}`}>
         <div className="grid items-center gap-8 lg:grid-cols-12 lg:gap-6">
           <div className="lg:col-span-5">
-            <h2 className="h2">How infrared heat feels {app.feelsAt}</h2>
+            <h2 className="h2">{app.feelTitle ?? `How infrared heat feels ${app.feelsAt}`}</h2>
             {app.feelBody.map((text) => (
               <p key={text} className="mt-4">
                 {text}
@@ -60,7 +60,7 @@ export default async function ApplicationPage({ params }: Props) {
 
       <Section code="S03" name="Scenarios" pad={false}>
         <div className="pb-16 lg:pb-24">
-          <h2 className="h2 mb-8">What could it look like in your space?</h2>
+          <h2 className="h2 mb-8">{app.scenariosTitle ?? "What could it look like in your space?"}</h2>
           <ul className="grid gap-6 md:grid-cols-2">
             {app.scenarios.map((scenario) => (
               <li key={scenario.title}>
@@ -75,7 +75,7 @@ export default async function ApplicationPage({ params }: Props) {
 
       {commercial && (
         <Section code="S04" name="Business value" note="values illustrative" tone="panel">
-          <h2 className="h2 mb-8">Make more of your outdoor space</h2>
+          <h2 className="h2 mb-8">What heating could add to your season.</h2>
           <ul className="grid gap-6 md:grid-cols-3">
             {commercialStats.map((stat) => (
               <li key={stat.title} className="bg-white p-6">
@@ -97,15 +97,15 @@ export default async function ApplicationPage({ params }: Props) {
         <ProductCarousel
           eyebrow={`Options for your ${app.slug === "residential" ? "home" : app.space}`}
           title={app.carouselTitle}
-          text="Compare the mounting look and review coverage for the model you're considering."
+          text="Compare profiles, mounting options, and coverage for each series."
           ids={app.productIds}
         />
       </Section>
 
-      <DesignAssistPromo code="S06" />
+      <DesignAssistPromo code="S06" title={app.promoTitle} text={app.promoText} />
 
       <Section code="S07" name="Projects carousel" note={`filtered by ${app.name}`}>
-        <ProjectsCarousel filter={{ application: app.slug }} title="See how others put warmth to their spaces." />
+        <ProjectsCarousel filter={{ application: app.slug }} title={app.projectsTitle ?? "See warmth in every setting."} />
       </Section>
 
       <Section code="S08" name="FAQ" pad={false}>

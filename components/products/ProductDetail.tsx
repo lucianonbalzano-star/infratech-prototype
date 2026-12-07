@@ -75,7 +75,7 @@ function model(category: ProductCategory, slug: string): Model | undefined {
       slug,
       name: a.name,
       ...a.detail,
-      overviewTitle: "Focused heat. Practical workflow.",
+      overviewTitle: "Focused heat that moves with the work.",
       coverage: { wattages: a.wattages, data: a.coverage, section: a.section, elements: a.elements },
       mounts: [],
       controls: a.compatibleControls,
@@ -83,14 +83,14 @@ function model(category: ProductCategory, slug: string): Model | undefined {
   );
 }
 
-function ProductLinkCard({ slug }: { slug: string }) {
+function ProductLinkCard({ slug, summary }: { slug: string; summary?: string }) {
   const product = getProduct(slug)!;
   return (
     <Link href={product.href} className="group flex h-full flex-col border border-line p-4 hover:border-ink">
       <ImagePlaceholder label={`Image: ${product.name}`} />
       <span className="mt-4 text-sm text-muted">{product.label}</span>
       <span className="h3 mt-1 underline-offset-4 group-hover:underline">{product.name}</span>
-      <span className="mt-2 text-sm text-muted">{product.summary}</span>
+      <span className="mt-2 text-sm text-muted">{summary ?? product.summary}</span>
     </Link>
   );
 }
@@ -135,7 +135,34 @@ export function ProductDetail({ category, slug }: { category: ProductCategory; s
   const item = model(category, slug);
   if (!item) return null;
   const path = getProduct(slug)!.href;
-  const planLabel = category === "heaters" ? "Plan with this series" : "Plan with this model";
+  const planLabel =
+    category === "heaters" ? `Plan with the ${item.name}` : category === "controls" ? "Plan with this system" : "Plan with this model";
+  const auto = category === "automotive";
+  const related =
+    category === "automotive"
+      ? {
+          controlsTitle: "Control the heat bay by bay",
+          controlsText: "Run each work zone on its own, from simple switches to timers.",
+          examplesTitle: "See it at work in the shop",
+          examplesText: "Explore detail shops, body shops, and service bays heated by Infratech.",
+          examplesLinks: [
+            { label: "Detail shops", href: href.application("automotive") },
+            { label: "Service bays", href: href.application("automotive") },
+          ],
+        }
+      : {
+          controlsTitle: category === "controls" ? "Explore custom controls" : "Complete your installation with custom controls",
+          controlsText:
+            category === "controls"
+              ? "Match zones, levels, and timing to the way you use each area."
+              : "Match zones, levels, and timing to the way the space is used.",
+          examplesTitle: "See warmth in every setting.",
+          examplesText: "Explore outdoor kitchens, patios, and gathering spaces with integrated heating.",
+          examplesLinks: [
+            { label: "Residential spaces", href: href.application("residential") },
+            { label: "Commercial spaces", href: href.applications("commercial") },
+          ],
+        };
   const planHref = href.designAssist({ series: slug });
 
   const docs: DocLinkItem[] = [
@@ -201,8 +228,12 @@ export function ProductDetail({ category, slug }: { category: ProductCategory; s
         <Section code="S04" name="Coverage interactive" note="values illustrative" id="coverage" className={anchor}>
           <SectionHeader
             eyebrow="Product coverage"
-            title="See how much space it can heat."
-            text="Compare power options and models. The diagram shows the approximate footprint for one heater at the published mounting height."
+            title={auto ? "See how much area it can cure." : "See how much space it can heat."}
+            text={
+              auto
+                ? "Choose a wattage to see its approximate work area. The diagram shows the approximate footprint for one heater at the recommended working distance."
+                : "Compare power options and models. The diagram shows the approximate footprint for one heater at the published mounting height."
+            }
           />
           <Coverage
             slug={slug}
@@ -211,7 +242,8 @@ export function ProductDetail({ category, slug }: { category: ProductCategory; s
             coverage={item.coverage.data}
             section={item.coverage.section}
             elements={item.coverage.elements}
-            areaLabel={category === "automotive" ? "Heated work area for one heater" : "Approximate area for one heater"}
+            areaLabel={auto ? "Heated work area for one heater" : "Approximate area for one heater"}
+            heightLabel={auto ? "Working distance" : "Ideal mounting height"}
           />
         </Section>
       )}
@@ -259,7 +291,14 @@ export function ProductDetail({ category, slug }: { category: ProductCategory; s
             <ul className="grid gap-6 md:grid-cols-3">
               {item.controls.map((control) => (
                 <li key={control} className="bg-white">
-                  <ProductLinkCard slug={control} />
+                  <ProductLinkCard
+                    slug={control}
+                    summary={
+                      auto && control === "enhanced-timer-package"
+                        ? "Timed operation so heat switches off when the cure cycle ends."
+                        : undefined
+                    }
+                  />
                 </li>
               ))}
             </ul>
@@ -276,18 +315,15 @@ export function ProductDetail({ category, slug }: { category: ProductCategory; s
         <div className="grid gap-10 pb-16 md:grid-cols-2 md:gap-6 lg:pb-24">
           <LinkColumn
             image="Image: control panel and wall dial"
-            title="Complete your installation with custom controls"
-            text="Match zones, levels and timing to the way the space is used."
+            title={related.controlsTitle}
+            text={related.controlsText}
             links={controlLinks}
           />
           <LinkColumn
             image="Image: heated terrace in use"
-            title="See how others put warmth to work"
-            text="Explore outdoor kitchens, patios and gathering spaces with integrated heating."
-            links={[
-              { label: "Residential spaces", href: href.application("residential") },
-              { label: "Commercial spaces", href: href.applications("commercial") },
-            ]}
+            title={related.examplesTitle}
+            text={related.examplesText}
+            links={related.examplesLinks}
           />
         </div>
       </Section>
@@ -296,7 +332,16 @@ export function ProductDetail({ category, slug }: { category: ProductCategory; s
         <ProjectsCarousel filter={{ product: slug }} title={`Projects with ${item.name}`} />
       </Section>
 
-      <DesignAssistPromo code="S09" series={slug} />
+      <DesignAssistPromo
+        code="S09"
+        series={slug}
+        title={auto ? "Plan heat around every bay." : undefined}
+        text={
+          auto
+            ? "Explore heater placement around the seats and work areas in your layout."
+            : "Sketch your layout and explore where heaters will keep every seat comfortable."
+        }
+      />
     </>
   );
 }

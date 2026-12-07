@@ -1,7 +1,7 @@
 /** Figures, courses and program benefits are placeholders to be verified before launch. */
 export const performanceFigures = [
   { value: "6,000W", label: "Highest single heater capacity in the sample range" },
-  { value: "70+", label: "Years of heating engineering" },
+  { value: "50+", label: "Years of heating engineering" },
   { value: "3-year", label: "Warranty on heaters" },
 ];
 

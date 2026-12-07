@@ -23,10 +23,10 @@ const video = (
 ): Video => ({ id, title, topic, audience, length, summary });
 
 export const videos: Video[] = [
-  video("recessed-install", "Framing a recessed heater opening", "installation", "pro", "6:10", "Cavity, clearances and frame placement."),
+  video("recessed-install", "Framing a recessed heater opening", "installation", "pro", "6:10", "Cavity, clearances, and frame placement."),
   video("wiring-dual", "Wiring a dual element heater", "installation", "pro", "5:25", "A walkthrough of the wiring diagram."),
-  video("panel-setup", "Setting up a control panel", "controls", "pro", "7:40", "Zones, inputs and checks before power."),
-  video("series-overview", "Choosing between heater series", "products", "homeowner", "3:15", "Profiles, mounting and elements compared."),
+  video("panel-setup", "Setting up a control panel", "controls", "pro", "7:40", "Zones, inputs, and checks before power."),
+  video("series-overview", "Choosing between heater series", "products", "homeowner", "3:15", "Profiles, mounting, and elements compared."),
   video("mounting-options", "Six ways to mount", "products", "pro", "4:05", "Where each mounting option makes sense."),
   video("home-controls", "Using your wall control", "controls", "homeowner", "2:20", "Adjusting output and zones at home."),
   video("courtyard-tour", "Courtyard dining concept tour", "projects", "homeowner", "2:55", "A walk through a sample project."),

@@ -8,9 +8,9 @@ export default function Page() {
   return (
     <FormPage
       path="/contact/expert"
-      title="Talk to an expert"
-      intro="Ask about products, planning or your project. A short message is enough to start."
-      gets={["A reply from the team that fits your needs", "Guidance on products, mounting and controls", "A referral to a dealer when helpful"]}
+      title="Talk to our team"
+      intro="Ask about products, planning, or your project. A few lines are all we need to get started."
+      gets={["A reply from the right person on our team", "Guidance on products, mounting and controls", "A referral to a dealer when helpful"]}
       steps={["Send your question", "We route it to the right person", "You get a reply with next steps"]}
       response="We reply within 1 business day."
     >

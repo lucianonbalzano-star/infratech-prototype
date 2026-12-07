@@ -15,7 +15,7 @@ export function ProjectCard({ project, headingLevel: Heading = "h3" }: { project
       <Heading className="h3 mt-1">{project.name}</Heading>
       <p className="mt-2 text-sm text-muted">{project.summary}</p>
       <span className="mt-auto inline-flex items-center gap-2 pt-4 text-sm font-medium underline-offset-4 group-hover:underline">
-        View project
+        {project.application === "automotive" ? "View layout" : "View project"}
         <ArrowUpRight aria-hidden className="size-4" />
       </span>
     </Link>

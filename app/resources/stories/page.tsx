@@ -16,8 +16,8 @@ export default function Page() {
       <PageHero
         variant="simple"
         breadcrumbPath="/resources/stories"
-        title="Stories from spaces people stay in."
-        body={<p>Homeowner stories, professional spotlights and practical guides to planning outdoor heating.</p>}
+        title="The stories behind the warmth."
+        body={<p>Homeowner stories, professional spotlights, and practical guides to planning outdoor heating.</p>}
       />
       <Section code="S02" name="Featured story" pad={false}>
         <Link href={href.story(featured.slug)} className="group grid gap-6 pb-4 lg:grid-cols-12">

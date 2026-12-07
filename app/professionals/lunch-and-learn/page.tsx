@@ -10,13 +10,13 @@ export default function Page() {
     <ContentPage
       path="/professionals/lunch-and-learn"
       eyebrow="Lunch & Learn"
-      title="Bring heating into your studio conversation."
+      title="Bring heating into your team's next conversation."
       intro="A working session for your team, with time for questions about current projects."
       closing="pro"
       sections={[
         {
           title: "What to expect",
-          text: ["A short presentation on infrared heating, mounting and controls, followed by project questions."],
+          text: ["We'll cover the essentials of infrared heating, mounting, and controls, then spend the rest of the hour on whatever your team is working on."],
           children: (
             <p>
               Sessions run about 60 minutes. <IllustrativeTag />
@@ -25,7 +25,7 @@ export default function Page() {
         },
         {
           title: "Who it's for",
-          text: ["Architecture and design studios, builders, integrators and dealer teams."],
+          text: ["Architecture and design studios, builders, integrators, and dealer teams."],
         },
         {
           title: "Request a session",

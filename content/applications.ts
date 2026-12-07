@@ -18,6 +18,12 @@ export type Application = {
   feelBody: string[];
   scenarios: { title: string; text: string }[];
   carouselTitle: string;
+  /** Optional page-specific headlines from the v2 copy review. */
+  feelTitle?: string;
+  scenariosTitle?: string;
+  promoTitle?: string;
+  promoText?: string;
+  projectsTitle?: string;
   productIds: (HeaterSlug | AutomotiveSlug)[];
 };
 
@@ -29,19 +35,24 @@ export const applications: Application[] = [
     variant: "home",
     eyebrow: "For homeowners",
     title: "The best seat in the house is outside.",
-    cardText: "Patios, decks and outdoor rooms at home.",
-    body: "Stay at the patio table after dinner. Electric infrared heaters direct warmth toward your seats and can sit along a beam or fit into the ceiling of a covered patio.",
+    cardText: "Patios, decks, and outdoor rooms at home.",
+    body: "Electric infrared heaters bring steady warmth to every seat, mounted along a beam or blended into a covered patio ceiling.",
     space: "patio",
     feelsAt: "at home",
     feelBody: [
-      "Infrared heat warms people and surfaces in its path, not the air. You feel it within moments of switching on, much like stepping into sun.",
-      "Your distance from the heater, its mounting height and any wind across the patio all affect comfort. The elements give a soft visible glow, so you can see which zone is running.",
+      "Infrared heat travels straight to the people and surfaces in its path so warmth arrives within moments, just like stepping into the sun.",
+      "Distance from the heater, mounting height, and wind across the patio all shape comfort, and our team can help you plan around each one. The elements give off a soft, visible glow that adds to the evening and shows which zone is on.",
     ],
     scenarios: [
-      { title: "A larger outdoor room", text: "Plan distinct seating areas and how the family will control each zone." },
-      { title: "An everyday deck or dining area", text: "Coordinate heaters with the table, lighting and routes through the space." },
+      { title: "A larger outdoor room", text: "Separate seating areas, each with its own zone, so everyone stays comfortable wherever they gather." },
+      { title: "An everyday deck or dining area", text: "Heaters placed around the table, the lighting, and the way people move across the deck." },
     ],
     carouselTitle: "Find a profile that fits your patio.",
+    feelTitle: "Sun-like warmth, after sundown.",
+    scenariosTitle: "Picture it in a setting like yours.",
+    promoTitle: "Plan warmth around every seat.",
+    promoText: "Sketch your layout and explore where heaters will keep every seat comfortable.",
+    projectsTitle: "Warmth in every setting.",
     productIds: ["sl-series", "c-cd-series", "w-wd-series", "motif-collection"],
   },
   {
@@ -73,7 +84,7 @@ export const applications: Application[] = [
     variant: "commercial",
     eyebrow: "For hotels",
     title: "Consider this your warm welcome.",
-    cardText: "Rooftops, terraces and pool lounges.",
+    cardText: "Rooftops, terraces, and pool lounges.",
     body: "Give guests a reason to settle in outside, with premium electric outdoor heating planned around your architecture and operation.",
     space: "hotel space",
     feelsAt: "at a hotel",
@@ -96,28 +107,33 @@ export const applications: Application[] = [
     eyebrow: "For restaurants",
     title: "Make every outdoor table count.",
     cardText: "Patios and sidewalk dining.",
-    body: "Keep patio seats in service on cool evenings with electric outdoor heating your team can run by zone.",
+    body: "Every patio seat stays comfortable on cool evenings, with electric heating your team controls by zone.",
     space: "restaurant patio",
     feelsAt: "at a restaurant",
     feelBody: [
-      "Infrared heat warms diners and tables in its path, not the air. Guests feel it within moments, without a fan moving air across their plates.",
-      "Distance, mounting height and wind affect comfort. Plan around table positions and open sides. The elements give a soft visible glow.",
+      "Infrared heat warms diners and tables directly, so guests feel it within moments, with no fan moving air across their plates.",
+      "Our team helps you plan around table positions, open sides, mounting height, and wind, so every seat stays comfortable. The elements add a soft, visible glow to the evening.",
     ],
     scenarios: [
-      { title: "Patio dining", text: "Zone heat by table group so staff can follow the way guests are seated." },
-      { title: "Sidewalk terrace", text: "Plan wall or awning mounting that keeps the walkway clear." },
+      { title: "Patio dining", text: "Heat zoned by table group, so staff can warm each section as guests are seated." },
+      { title: "Sidewalk terrace", text: "Wall or awning mounting keeps the walkway clear for guests and passersby." },
     ],
-    carouselTitle: "Find a profile that fits your dining area.",
+    carouselTitle: "Find a heater that fits how you seat guests.",
+    feelTitle: "Steady warmth from first course to last.",
+    scenariosTitle: "Picture it over your tables.",
+    promoTitle: "Plan warmth around every table.",
+    promoText: "Sketch your layout and explore where heaters will keep every table comfortable.",
+    projectsTitle: "See how other restaurants bring warmth outside.",
     productIds: ["c-cd-series", "w-wd-series", "sl-series", "motif-collection"],
   },
   {
     slug: "stadiums-venues",
-    name: "Stadium & Venues",
+    name: "Stadium & venues",
     group: "commercial",
     variant: "commercial",
     eyebrow: "For stadiums & venues",
     title: "Fill every outdoor seat.",
-    cardText: "Concourses, suites and event terraces.",
+    cardText: "Concourses, suites, and event terraces.",
     body: "Warm the places fans and guests gather, with systems engineered for scale and zone control.",
     space: "venue",
     feelsAt: "at a stadium",
@@ -134,7 +150,7 @@ export const applications: Application[] = [
   },
   {
     slug: "country-clubs",
-    name: "Country Clubs",
+    name: "Country clubs",
     group: "commercial",
     variant: "commercial",
     eyebrow: "For country clubs",
@@ -183,7 +199,7 @@ export const applicationsIn = (group: ApplicationGroup) => applications.filter((
 
 /** Placeholder business value figures for the commercial variant. */
 export const commercialStats = [
-  { value: "24", title: "More covered seats", text: "Outdoor seats kept in service on a cool evening in a sample layout." },
-  { value: "60", title: "More service nights", text: "Extra evenings per year the outdoor area could stay open in a sample scenario." },
-  { value: "1 day", title: "Faster setup", text: "Permanent heating replaces nightly placement of portable units." },
+  { value: "24", title: "More seats in service", text: "Outdoor seats kept in service on a cool evening in a sample layout." },
+  { value: "60", title: "More evenings outside", text: "Extra evenings per year the outdoor area could stay open in a sample scenario." },
+  { value: "0", title: "Heaters to bring out each night", text: "Permanent heating replaces nightly placement of portable units." },
 ];

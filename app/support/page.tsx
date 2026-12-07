@@ -8,22 +8,23 @@ export const metadata: Metadata = { title: "Support & Warranty" };
 
 const channels = [
   { label: "Common questions", text: "Quick answers by topic.", href: href.faq() },
-  { label: "Contact support", text: "Technical help with your model in view.", href: href.contactSupport() },
-  { label: "Technical Library", text: "Guides, diagrams and warranty documents.", href: href.library() },
+  { label: "Contact support", text: "Technical help for your model.", href: href.contactSupport() },
+  { label: "Technical Library", text: "Guides, diagrams, and warranty documents.", href: href.library() },
 ];
 
 export default function Page() {
   return (
     <ContentPage
       path="/support"
-      title="Support for the life of your heater."
-      intro="Warranty information, repairs, replacement parts and the people who can help."
+      title="The team that built your heater, here to help."
+      intro="Warranty information, repairs, replacement parts, and the people who can help."
       ctas={[{ label: "Register your heater", href: href.register() }]}
+      closing="support"
       sections={[
         {
           title: "Warranty coverage",
           text: [
-            "Heaters carry a limited warranty against defects in materials and workmanship. Read the warranty document for terms, exclusions and the claim process.",
+            "Heaters carry a limited warranty against defects in materials and workmanship. You'll find the full terms, exclusions, and claim process in the warranty document.",
           ],
           children: (
             <>

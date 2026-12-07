@@ -18,7 +18,7 @@ export function StoryCard({ story }: { story: Story }) {
       <span className="h3 mt-1 underline-offset-4 group-hover:underline">{story.title}</span>
       <span className="mt-2 text-sm text-muted">{story.summary}</span>
       <span className="mt-auto inline-flex items-center gap-2 pt-4 text-sm font-medium">
-        Read story <ArrowUpRight aria-hidden className="size-4" />
+        {story.category === "guides" ? "Read guide" : "Read story"} <ArrowUpRight aria-hidden className="size-4" />
       </span>
     </Link>
   );

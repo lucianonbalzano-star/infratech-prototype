@@ -35,8 +35,8 @@ export default function ApplicationsPage() {
       <PageHero
         variant="simple"
         breadcrumbPath="/applications"
-        title="Warmth for every kind of outdoor space."
-        body={<p>Start with the place you want people to enjoy. See how electric outdoor heating fits homes, hospitality, venues and workspaces.</p>}
+        title="Consider this your warm welcome."
+        body={<p>Electric infrared heaters and controls for homes, hospitality, venues, and workspaces. Start with the place you want people to enjoy.</p>}
       />
       <Section code="S02" name="At home" id="at-home" tone="panel">
         <h2 className="h2 mb-8">At home</h2>
@@ -57,7 +57,7 @@ export default function ApplicationsPage() {
         <Group group="workspaces" />
       </Section>
       <Section code="S05" name="Inspiration teaser">
-        <SectionHeader title="Spaces people stay in." link={{ label: "Explore all projects", href: href.projects() }} />
+        <SectionHeader title="Places people want to stay." link={{ label: "Explore all projects", href: href.projects() }} />
         <ul className="grid gap-6 md:grid-cols-3">
           {projects.slice(0, 3).map((project) => (
             <li key={project.slug}>

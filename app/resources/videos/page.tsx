@@ -11,7 +11,7 @@ export default function Page() {
         variant="simple"
         breadcrumbPath="/resources/videos"
         title="Watch how the heating comes together."
-        body={<p>Installation, product, project and control videos for homeowners and professionals.</p>}
+        body={<p>Step-by-step installation guides, product overviews, and project tours for homeowners and professionals.</p>}
       />
       <Videos />
     </>

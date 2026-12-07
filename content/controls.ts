@@ -48,7 +48,7 @@ function control(
     detail: {
       title,
       body: `${summary} Our team confirms loads and wiring for your layout.`,
-      overview: `${name} manages electric infrared heating so each area gets the warmth it needs. Check heater compatibility, interface and load requirements before you specify.`,
+      overview: `${name} manages electric infrared heating so each area gets the warmth it needs. Our team can confirm heater compatibility, interface, and load requirements before you specify.`,
       features: [
         { title: "Interface", text: interfaceText, image: `Image: ${name} user interface` },
         { title: "Zones", text: zoneText, image: `Image: floor plan showing heating zones for ${name}` },
@@ -106,5 +106,13 @@ export const controls: Control[] = [
     "Specified with your integrator or electrical designer.",
     "Built for venues and homes with many zones or unusual loads."),
 ];
+
+const hms = controls.find((c) => c.slug === "home-management-systems");
+if (hms) {
+  hms.detail.body =
+    "Set the warmth for the patio, terrace, and outdoor kitchen from one interface, or through your smart home platform. Our team confirms loads and wiring for your layout.";
+  hms.detail.overview =
+    "Home Management Systems manage electric infrared heating so each area gets the warmth it needs. Our team can confirm heater compatibility, interface, and load requirements before you specify.";
+}
 
 export const getControl = (slug: string) => controls.find((c) => c.slug === slug);

@@ -18,7 +18,7 @@ export const roles: Role[] = [
   {
     slug: "architects-designers",
     name: "Architects & Designers",
-    cardText: "Drawings, specification support and education.",
+    cardText: "Drawings, specification support, and education.",
     title: "Put heating in the first sketch.",
     body: "Plan electric outdoor heating with the ceiling, structure and finishes, and keep the design intent intact through construction.",
     cta: { label: "Start a project with Design Assist", href: href.designAssist() },
@@ -47,7 +47,7 @@ export const roles: Role[] = [
   {
     slug: "installers-electricians",
     name: "Installers & Electricians",
-    cardText: "Model documents, wiring and technical support.",
+    cardText: "Model documents, wiring, and technical support.",
     title: "Every model document, ready on site.",
     body: "Find the exact installation guide and wiring reference for the model in front of you, then reach a technical person if something does not match.",
     cta: { label: "Get technical support", href: href.contactSupport() },
@@ -76,7 +76,7 @@ export const roles: Role[] = [
   {
     slug: "smart-home-integrators",
     name: "Smart Home Integrators",
-    cardText: "Platforms, interfaces, zones and wiring.",
+    cardText: "Platforms, interfaces, zones, and wiring.",
     title: "Heat that works with the system you install.",
     body: "Connect electric infrared heating to the platform your client already uses, with clear interface, zone and load references.",
     cta: { label: "Contact sales support", href: href.expert({ audience: "trade", from: "smart-home-integrators" }) },
@@ -105,7 +105,7 @@ export const roles: Role[] = [
   {
     slug: "builders",
     name: "Builders",
-    cardText: "Heating plans, clearances and coordination.",
+    cardText: "Heating plans, clearances, and coordination.",
     title: "Plan the heat before the ceiling closes.",
     body: "Get mounting, clearance and electrical needs into the schedule early, so heating does not become a change order.",
     cta: { label: "Request a Heating Plan", href: href.freeHeatingPlan() },
@@ -134,7 +134,7 @@ export const roles: Role[] = [
   {
     slug: "dealers-distributors",
     name: "Dealers & Distributors",
-    cardText: "Product range, training and channel support.",
+    cardText: "Product range, training, and channel support.",
     title: "Make Infratech easy to recommend.",
     body: "Offer premium electric outdoor heating with a clear range, training for your team and responsive support behind it.",
     cta: { label: "Talk to our channel team", href: href.expert({ audience: "trade", from: "dealers-distributors" }) },

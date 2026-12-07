@@ -11,8 +11,8 @@ export default function ProjectsPage() {
       <PageHero
         variant="simple"
         breadcrumbPath="/projects"
-        title="See how others put warmth to work."
-        body={<p>Browse sample projects by the kind of space or the product used. Names and details are placeholders until clients approve them.</p>}
+        title="Hotter heat, in action."
+        body={<p>Browse projects by setting or by the products used.</p>}
       />
       <Gallery />
       <ClosingCTA code="S04" />

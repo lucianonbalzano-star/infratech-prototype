@@ -92,7 +92,7 @@ export default async function RolePage({ params }: Props) {
       </Section>
 
       <Section code="S07" name="Projects carousel" tone="panel">
-        <ProjectsCarousel title="See how others put warmth to work." />
+        <ProjectsCarousel title="See warmth in every setting." />
       </Section>
 
       <Section code="S08" name="FAQ and closing CTA">

@@ -14,6 +14,7 @@ type Props = {
   section: { height: string; depth: string };
   elements: ("single" | "dual")[];
   areaLabel: string;
+  heightLabel?: string;
 };
 
 const move = "transition-all duration-200 ease-out motion-reduce:transition-none";
@@ -81,7 +82,7 @@ function AreaGrid({ areaFt }: { areaFt: [number, number] }) {
   );
 }
 
-export function Coverage({ slug, name, wattages, coverage, section, elements, areaLabel }: Props) {
+export function Coverage({ slug, name, wattages, coverage, section, elements, areaLabel, heightLabel = "Ideal mounting height" }: Props) {
   const id = useId();
   const ordered = [...wattages].sort((a, b) => b - a);
   const [watts, setWatts] = useState(ordered[0]);
@@ -105,7 +106,7 @@ export function Coverage({ slug, name, wattages, coverage, section, elements, ar
 
   const rows: [string, string][] = [
     ["Coverage dimensions", `${depth} x ${width} ft`],
-    ["Ideal mounting height", data.mountHeightFt],
+    [heightLabel, data.mountHeightFt],
     ["Dimensions (W x H x D)", `${data.lengthIn} in x ${section.height} x ${section.depth}`],
     ["Power", formatWatts(watts)],
     ["Voltage", data.voltage],
