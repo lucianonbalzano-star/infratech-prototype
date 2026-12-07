@@ -2,26 +2,111 @@ import Link from "next/link";
 import { LibrarySearch } from "@/components/professionals/LibrarySearch";
 import { PartnershipForm } from "@/components/professionals/InquiryForms";
 import { MountingTile } from "@/components/Mounting";
-import { ButtonLink, IllustrativeTag, ImagePlaceholder } from "@/components/ui";
+import { ButtonLink, IllustrativeTag } from "@/components/ui";
 import { mounting } from "@/content/mounting";
 import { panelComparison, platforms } from "@/content/professionals";
 import { href, mountValues, type RoleSlug } from "@/lib/routes";
 
-function Architects() {
+const phases = [
+  {
+    phase: "Concept design",
+    question: "Can heating work in this design?",
+    content: "Built projects, design guides, and the complimentary AIA course.",
+    link: { label: "See built projects", href: href.projects() },
+  },
+  {
+    phase: "Schematic design",
+    question: "Where do heaters go, and what do they cover?",
+    content: "BIM and CAD files to place in early drawings, plus placement and coverage in Design Assist.",
+    link: { label: "Download BIM, CAD & Revit", href: href.library({ type: "bim-cad-revit", audience: "designers" }) },
+    second: { label: "Open Design Assist", href: href.designAssist() },
+  },
+  {
+    phase: "Design development",
+    question: "Does it coordinate with the ceiling plan?",
+    content: "Reflected ceiling plan coordination with lighting, fans, fire sprinklers, materials and structure, plus controls and electrical.",
+    link: { label: "Mounting and placement guide", href: href.library({ type: "design-guide", audience: "designers" }) },
+    second: { label: "Compare controls", href: href.controls() },
+  },
+  {
+    phase: "Construction documents",
+    question: "Do I have everything for the drawing set?",
+    content: "3-part specifications, spec sheets, drawings and Revit families by model.",
+    link: { label: "Download 3-part specs", href: href.library({ type: "three-part-spec", audience: "designers" }) },
+  },
+  {
+    phase: "Bidding",
+    question: "Can the owner and contractor validate the selection?",
+    content: "Thorough specs and a submittal package the project team can review.",
+    link: { label: "Build a submittal", href: href.submittalBuilder() },
+  },
+];
+
+const fit = [
+  { condition: "Flat ceiling, flush finish", mount: "Flush Mount", note: "Needs a 7 in ceiling cavity." },
+  { condition: "Sloped or vaulted ceiling", mount: "Ceiling Mount or Drop Pole Mount", note: "Flush Mount is not available on sloped ceilings." },
+  { condition: "High or open-beam ceiling", mount: "Drop Pole Mount", note: "Brings the heater down to 8–10 ft." },
+  { condition: "No overhead structure", mount: "Wall Mount or Pole Mount", note: "Keep 12 in below any ceiling above." },
+  { condition: "Coastal site", mount: "Marine UpGrade", note: "316 stainless steel with the chosen mount." },
+];
+
+function Designers() {
   return (
-    <div className="grid items-center gap-8 lg:grid-cols-12 lg:gap-6">
-      <ImagePlaceholder label="Image: Design Assist layout with heater positions on a plan" className="aspect-[4/3] lg:col-span-7" />
-      <div className="lg:col-span-4 lg:col-start-9">
-        <h2 className="h2">Try placement before you draw it.</h2>
-        <p className="mt-3">Preview heater positions and coverage, then ask for help with the specification.</p>
-        <div className="mt-6 flex flex-col items-start gap-3">
-          <ButtonLink href={href.designAssist()}>Start a project with Design Assist</ButtonLink>
-          <ButtonLink href={href.expert({ audience: "trade", from: "architects-designers" })} variant="secondary">
+    <>
+      <h2 className="h2">From concept to bidding.</h2>
+      <p className="mt-3 max-w-2xl">What you need at each design phase. Model files and specifications are free to download, with no form.</p>
+      <ol className="mt-8 grid gap-4 md:grid-cols-2 lg:grid-cols-5">
+        {phases.map((item, index) => (
+          <li key={item.phase} className="flex flex-col border border-line bg-white p-5">
+            <p className="text-sm text-muted">
+              {index + 1}. {item.phase}
+            </p>
+            <h3 className="mt-2 font-semibold">{item.question}</h3>
+            <p className="mt-2 flex-1 text-sm text-muted">{item.content}</p>
+            <div className="mt-4 flex flex-col items-start gap-2 text-sm font-medium">
+              {[item.link, item.second].filter((l): l is { label: string; href: string } => Boolean(l)).map((l) => (
+                <Link key={l.label} href={l.href} className="underline underline-offset-4">
+                  {l.label}
+                </Link>
+              ))}
+            </div>
+          </li>
+        ))}
+      </ol>
+
+      <div className="mt-16 grid gap-8 lg:grid-cols-12 lg:gap-6">
+        <div className="lg:col-span-4">
+          <h2 className="h2">Will it fit the design?</h2>
+          <p className="mt-3">Choose the mount from the ceiling you are drawing. If none fits, we will look at it with you.</p>
+          <ButtonLink href={href.expert({ audience: "trade", from: "designers" })} variant="secondary" className="mt-6">
             Request specification assistance
           </ButtonLink>
         </div>
+        <div className="overflow-x-auto lg:col-span-7 lg:col-start-6" role="region" aria-label="Mounting by ceiling condition" tabIndex={0}>
+          <table className="w-full min-w-[520px] border-collapse text-left text-sm">
+            <caption className="mb-3 text-left">
+              Mounting by ceiling condition <IllustrativeTag />
+            </caption>
+            <thead>
+              <tr className="border-b border-ink">
+                <th scope="col" className="p-3">Condition</th>
+                <th scope="col" className="p-3">Mount</th>
+                <th scope="col" className="p-3">Note</th>
+              </tr>
+            </thead>
+            <tbody>
+              {fit.map((row) => (
+                <tr key={row.condition} className="border-b border-line">
+                  <th scope="row" className="p-3 font-medium">{row.condition}</th>
+                  <td className="p-3">{row.mount}</td>
+                  <td className="p-3 text-muted">{row.note}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
       </div>
-    </div>
+    </>
   );
 }
 
@@ -148,7 +233,7 @@ function Dealers() {
 }
 
 export const roleTools: Record<RoleSlug, { name: string; Component: () => React.ReactNode }> = {
-  "architects-designers": { name: "Design Assist preview", Component: Architects },
+  designers: { name: "Design phases and fit", Component: Designers },
   "installers-electricians": { name: "Library search and mounting", Component: Installers },
   "smart-home-integrators": { name: "Platforms and comparison", Component: Integrators },
   builders: { name: "Planning paths and clearances", Component: Builders },

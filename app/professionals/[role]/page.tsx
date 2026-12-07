@@ -25,6 +25,7 @@ export default async function RolePage({ params }: Props) {
   if (!role) notFound();
   const expert = href.expert({ audience: "trade", from: role.slug });
   const tool = roleTools[role.slug];
+  const second = role.secondaryCta ?? { label: "Talk to an expert", href: expert };
 
   return (
     <>
@@ -33,8 +34,13 @@ export default async function RolePage({ params }: Props) {
         breadcrumbPath={href.role(role.slug)}
         eyebrow={role.name}
         title={role.title}
-        body={<p>{role.body}</p>}
-        ctas={[role.cta, { label: "Talk to an expert", href: expert }]}
+        body={
+          <>
+            <p>{role.body}</p>
+            {role.who && <p className="mt-3 text-sm text-muted">{role.who}</p>}
+          </>
+        }
+        ctas={[role.cta, second]}
         image={`Image: ${role.name.toLowerCase()} on a project with Infratech heaters`}
       />
 

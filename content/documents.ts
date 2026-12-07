@@ -15,6 +15,7 @@ export const docTypeLabels: Record<DocType, string> = {
   brochure: "Brochure",
   "design-guide": "Design guide",
   warranty: "Warranty",
+  "three-part-spec": "3-part specification",
 };
 
 const formats: Record<DocType, Doc["format"]> = {
@@ -27,18 +28,20 @@ const formats: Record<DocType, Doc["format"]> = {
   brochure: "PDF",
   "design-guide": "PDF",
   warranty: "PDF",
+  "three-part-spec": "DOCX",
 };
 
 const audiences: Record<DocType, RoleSlug[]> = {
   "installation-guide": ["installers-electricians", "dealers-distributors", "builders"],
-  "spec-sheet": ["architects-designers", "installers-electricians", "smart-home-integrators", "builders", "dealers-distributors"],
-  bim: ["architects-designers", "builders"],
-  cad: ["architects-designers", "builders"],
-  revit: ["architects-designers", "builders"],
+  "spec-sheet": ["designers", "installers-electricians", "smart-home-integrators", "builders", "dealers-distributors"],
+  bim: ["designers", "builders"],
+  cad: ["designers", "builders"],
+  revit: ["designers", "builders"],
   "wiring-diagram": ["installers-electricians", "smart-home-integrators"],
-  brochure: ["dealers-distributors", "architects-designers"],
-  "design-guide": ["architects-designers", "builders", "smart-home-integrators"],
+  brochure: ["dealers-distributors", "designers"],
+  "design-guide": ["designers", "builders", "smart-home-integrators"],
   warranty: ["dealers-distributors", "installers-electricians"],
+  "three-part-spec": ["designers", "builders"],
 };
 
 let index = 0;
@@ -61,7 +64,7 @@ function doc(product: string | null, name: string, type: DocType): Doc {
   };
 }
 
-const heaterTypes: DocType[] = ["installation-guide", "spec-sheet", "bim", "cad", "revit", "wiring-diagram"];
+const heaterTypes: DocType[] = ["installation-guide", "spec-sheet", "three-part-spec", "bim", "cad", "revit", "wiring-diagram"];
 const panelTypes: DocType[] = ["installation-guide", "spec-sheet", "wiring-diagram"];
 
 export const documents: Doc[] = [

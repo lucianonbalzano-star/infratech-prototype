@@ -93,7 +93,7 @@ export const megaMenus: MegaMenu[] = [
       {
         title: "By role",
         links: [
-          { label: "Architects & Designers", href: href.role("architects-designers") },
+          { label: "Designers", href: href.role("designers") },
           { label: "Installers & Electricians", href: href.role("installers-electricians") },
           { label: "Smart Home Integrators", href: href.role("smart-home-integrators") },
           { label: "Builders", href: href.role("builders") },
@@ -105,6 +105,7 @@ export const megaMenus: MegaMenu[] = [
         links: [
           { label: "Product Performance", href: href.productPerformance() },
           { label: "BIM, CAD & Revit", href: href.library({ type: "bim-cad-revit" }) },
+          { label: "Submittal Builder", href: href.submittalBuilder() },
         ],
       },
       {

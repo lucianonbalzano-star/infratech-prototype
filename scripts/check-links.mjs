@@ -38,6 +38,7 @@ const params = {
   "/products/automotive": { use: null },
   "/planning/design-assist": { series: products, watts: wattages },
   "/planning/free-heating-plan": { series: products },
+  "/professionals/submittal-builder": { series: products },
   "/contact/expert": { product: products, audience: [...audienceValues], from: [...applicationSlugs, ...roles] },
   "/resources/technical-library": { product: products, type: [...docTypeValues, BIM_CAD_REVIT], audience: roles, q: null },
   "/support/contact": { product: products, doc: null },

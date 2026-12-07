@@ -47,10 +47,11 @@ export const designAssistFaqs: Faq[] = [
 ];
 
 export const roleFaqs: Record<RoleSlug, Faq[]> = {
-  "architects-designers": [
-    q("Which file formats are available?", "BIM, CAD and Revit files are listed by series in the Technical Library."),
-    q("Can you review a drawing set?", "Yes. Send drawings with a specification assistance request."),
-    q("Are custom finishes possible?", "Custom colors and fascias can be discussed for a project."),
+  designers: [
+    q("Do I need to register to download BIM, CAD or Revit files?", "No. Model files, 3-part specifications and spec sheets download freely from the Technical Library."),
+    q("Which file formats are available?", "BIM (IFC), CAD (DWG), Revit (RFA) and 3-part specifications (DOCX), listed by series."),
+    q("Can I mount a heater flush in a sloped ceiling?", "No. Flush Mount needs a flat ceiling. Use Ceiling Mount or Drop Pole Mount on sloped or vaulted ceilings."),
+    q("How do I prepare a submittal?", "Use the Submittal Builder to combine specs, drawings and model files into one package."),
     q("Is continuing education available?", "Yes. See the AIA course and Lunch & Learn."),
   ],
   "installers-electricians": [

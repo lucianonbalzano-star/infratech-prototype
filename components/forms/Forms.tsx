@@ -13,6 +13,8 @@ import {
   registerSteps,
   roiConfirmation,
   roiSteps,
+  submittalConfirmation,
+  submittalSteps,
   supportConfirmation,
   supportSteps,
 } from "@/content/forms";
@@ -146,4 +148,27 @@ export function SupportForm() {
 
 export function RegisterForm() {
   return <Stepper label="Warranty registration" steps={registerSteps} submitLabel="Register heater" confirmation={registerConfirmation} />;
+}
+
+export function SubmittalBuilderForm() {
+  return (
+    <WithParams
+      render={(params) => {
+        const c = collect(params);
+        c.product("series", "products", "Starting with");
+        return (
+          <Stepper
+            key={params.toString() ? "prefilled" : "empty"}
+            label="Submittal Builder"
+            steps={submittalSteps}
+            initialValues={c.values}
+            prefills={c.prefills}
+            submitLabel="Build the package"
+            note="Only an email is required. Files in the Technical Library stay free to download without it."
+            confirmation={submittalConfirmation}
+          />
+        );
+      }}
+    />
+  );
 }

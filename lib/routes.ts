@@ -54,7 +54,7 @@ export const projectSlugs = [
 export type ProjectSlug = (typeof projectSlugs)[number];
 
 export const roleSlugs = [
-  "architects-designers",
+  "designers",
   "installers-electricians",
   "smart-home-integrators",
   "builders",
@@ -95,6 +95,7 @@ export const docTypeValues = [
   "brochure",
   "design-guide",
   "warranty",
+  "three-part-spec",
 ] as const;
 export type DocType = (typeof docTypeValues)[number];
 /** URL-only alias that selects BIM, CAD and Revit together. */
@@ -177,7 +178,7 @@ const titles = {
     "hillside-dining-terrace": "Hillside dining terrace",
   } satisfies Record<ProjectSlug, string>,
   roles: {
-    "architects-designers": "Architects & Designers",
+    designers: "Designers",
     "installers-electricians": "Installers & Electricians",
     "smart-home-integrators": "Smart Home Integrators",
     builders: "Builders",
@@ -231,6 +232,7 @@ export const routes: RouteDef[] = [
   { path: "/professionals/aia-course", title: "AIA course", template: "ContentPage", group: "Professionals", section: "professionals", parent: "/professionals" },
   { path: "/professionals/lunch-and-learn", title: "Lunch & Learn", template: "ContentPage + form", group: "Professionals", section: "professionals", parent: "/professionals" },
   { path: "/professionals/trade-programs", title: "Trade Programs", template: "ContentPage + form", group: "Professionals", section: "professionals", parent: "/professionals" },
+  { path: "/professionals/submittal-builder", title: "Submittal Builder", template: "SubmittalBuilder", group: "Professionals", section: "professionals", parent: "/professionals" },
 
   { path: "/resources/technical-library", title: "Technical Library", template: "TechnicalLibrary", group: "Resources", section: "resources", parent: "Resources" },
   { path: "/resources/stories", title: "Stories & guides", template: "StoriesListing", group: "Resources", section: "resources", parent: "Resources" },
@@ -311,6 +313,7 @@ export const href = {
   aiaCourse: () => "/professionals/aia-course",
   lunchAndLearn: () => "/professionals/lunch-and-learn",
   tradePrograms: () => "/professionals/trade-programs",
+  submittalBuilder: (q: { series?: string } = {}) => withQuery("/professionals/submittal-builder", q),
   library: (q: { product?: string; type?: DocTypeParam; audience?: RoleSlug; q?: string } = {}) =>
     withQuery("/resources/technical-library", q),
   stories: () => "/resources/stories",

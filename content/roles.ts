@@ -8,6 +8,10 @@ export type Role = {
   title: string;
   body: string;
   cta: Cta;
+  /** Overrides the default "Talk to an expert" second CTA. */
+  secondaryCta?: Cta;
+  /** Who the page is for, shown under the hero text. */
+  who?: string;
   testimonial: { quote: string; attribution: string };
   support: { title: string; text: string }[];
   quickLinks: { label: string; type?: DocTypeParam }[];
@@ -16,23 +20,25 @@ export type Role = {
 
 export const roles: Role[] = [
   {
-    slug: "architects-designers",
-    name: "Architects & Designers",
-    cardText: "Drawings, specification support, and education.",
+    slug: "designers",
+    name: "Designers",
+    who: "For architects, interior designers, landscape architects, and electrical and mechanical engineers.",
+    cardText: "Free BIM, CAD and Revit files, 3-part specs, and submittals.",
     title: "Put heating in the first sketch.",
-    body: "Plan electric outdoor heating with the ceiling, structure and finishes, and keep the design intent intact through construction.",
-    cta: { label: "Start a project with Design Assist", href: href.designAssist() },
+    body: "Plan electric outdoor heating with the ceiling, structure and finishes, and keep the design intent intact from concept to bidding.",
+    cta: { label: "Download BIM, CAD & Revit", href: href.library({ type: "bim-cad-revit", audience: "designers" }) },
+    secondaryCta: { label: "Build a submittal", href: href.submittalBuilder() },
     testimonial: { quote: "Having placement and drawings early let us keep the ceiling the way we drew it.", attribution: "Sample architect, placeholder studio" },
     support: [
-      { title: "Specification support", text: "Help choosing series, capacity, finish and mounting for the drawing set." },
-      { title: "Design Assist portal", text: "Try heater positions in a layout and share the summary with your team." },
-      { title: "BIM, CAD & Revit library", text: "Model files by series, ready to place in your project." },
+      { title: "Free model files", text: "BIM, CAD and Revit files by series. Download them without a form and place them in your schematic drawings." },
+      { title: "3-part specifications", text: "Ready-to-edit specifications for the construction documents, with spec sheets for every model." },
+      { title: "Submittal Builder", text: "Assemble specs, drawings and model files into one package for the owner and contractor." },
     ],
     quickLinks: [
       { label: "BIM, CAD & Revit", type: "bim-cad-revit" },
+      { label: "3-part specifications", type: "three-part-spec" },
       { label: "Specification sheets", type: "spec-sheet" },
       { label: "Design guides", type: "design-guide" },
-      { label: "Brochures", type: "brochure" },
     ],
     program: {
       eyebrow: "Continuing Education",

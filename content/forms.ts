@@ -39,7 +39,7 @@ export const freeHeatingPlanSteps: FormStep[] = [
       email,
       phone,
       zip,
-      { name: "role", label: "Your role", type: "select", required: true, options: opts("Homeowner", "Architect/designer", "Builder", "Installer", "Other") },
+      { name: "role", label: "Your role", type: "select", required: true, options: opts("Homeowner", "Designer (architect, engineer, interior or landscape)", "Builder", "Installer", "Other") },
     ],
   },
 ];
@@ -229,3 +229,50 @@ export const tradeConfirmation = (title: string, body: string): Confirmation => 
     { label: "Technical Library", href: href.library() },
   ],
 });
+
+const submittalDocs = opts(
+  "3-part specification",
+  "Specification sheet",
+  "BIM file",
+  "CAD file",
+  "Revit family",
+  "Installation guide",
+  "Wiring diagram",
+  "Warranty",
+);
+
+export const submittalSteps: FormStep[] = [
+  {
+    name: "Products",
+    fields: [
+      { name: "products", label: "Products in this submittal", type: "checkboxes", required: true, options: productOptions.filter((o) => products.find((p) => p.slug === o.value)?.category !== "automotive") },
+      { name: "mount", label: "Mounting", type: "select", options: opts("Ceiling mount", "Flush mount", "Wall mount", "Drop pole mount", "Pole mount", "Not decided yet") },
+    ],
+  },
+  {
+    name: "Documents",
+    fields: [
+      { name: "docs", label: "Documents to include", type: "checkboxes", required: true, options: submittalDocs },
+      { name: "package", label: "Package format", type: "radio", required: true, options: opts("One combined PDF", "ZIP with separate files") },
+    ],
+  },
+  {
+    name: "Project",
+    fields: [
+      { name: "project", label: "Project name", type: "text", required: true, half: true },
+      { name: "location", label: "Project location", type: "text", hint: "City and state.", half: true },
+      { name: "phase", label: "Design phase", type: "radio", required: true, options: opts("Schematic design", "Design development", "Construction documents", "Bidding") },
+      { ...email, hint: "We send the package here and save it for your next project." },
+      { name: "firm", label: "Firm", type: "text", autoComplete: "organization", half: true },
+    ],
+  },
+];
+
+export const submittalConfirmation: Confirmation = {
+  title: "Your submittal package is ready.",
+  body: "On the live site the package downloads now and a copy goes to your email. Your project is saved, so your next submittal starts from here.",
+  links: [
+    { label: "Technical Library", href: href.library({ audience: "designers" }) },
+    { label: "Request specification assistance", href: href.expert({ audience: "trade", from: "designers" }) },
+  ],
+};

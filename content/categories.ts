@@ -20,7 +20,7 @@ export const categories: Record<
     name: "Heaters",
     href: href.heaters(),
     eyebrow: "Electric outdoor heaters",
-    title: "Temperature, to a T.",
+    title: "Heaters for every kind of outdoor space.",
     intro:
       "Compare profiles, mounting options, and capacities across our electric infrared heaters, each hand-built in the USA. Filter by how and where you need to mount.",
     text: "Compare heater profiles, mounting options, and coverage for your space.",

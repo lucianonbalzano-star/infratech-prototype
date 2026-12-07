@@ -31,7 +31,7 @@ export type Doc = {
   title: string;
   product: string | null;
   type: DocType;
-  format: "PDF" | "DWG" | "RFA" | "RVT" | "IFC" | "ZIP";
+  format: "PDF" | "DWG" | "RFA" | "RVT" | "IFC" | "ZIP" | "DOCX";
   size: string;
   updated: string;
   audiences: RoleSlug[];
