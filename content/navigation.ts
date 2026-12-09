@@ -104,7 +104,6 @@ export const megaMenus: MegaMenu[] = [
         title: "Technical guidance",
         links: [
           { label: "Product Performance", href: href.productPerformance() },
-          { label: "BIM, CAD & Revit", href: href.library({ type: "bim-cad-revit" }) },
           { label: "Submittal Builder", href: href.submittalBuilder() },
         ],
       },
@@ -157,7 +156,7 @@ export const megaMenus: MegaMenu[] = [
         title: "About us",
         links: [
           { label: "About Infratech", href: href.about() },
-          { label: "Our factory", href: href.about("our-factory") },
+          { label: "Our factory", href: href.ourFactory() },
           { label: "Careers", href: href.about("careers") },
         ],
       },
@@ -187,7 +186,7 @@ export const footer = {
       title: "About us",
       links: [
         { label: "About Infratech", href: href.about() },
-        { label: "Our factory", href: href.about("our-factory") },
+        { label: "Our factory", href: href.ourFactory() },
         { label: "Careers", href: href.about("careers") },
       ],
     },

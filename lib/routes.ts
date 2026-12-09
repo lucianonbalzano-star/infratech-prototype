@@ -72,6 +72,9 @@ export const storySlugs = [
 ] as const;
 export type StorySlug = (typeof storySlugs)[number];
 
+export const authorSlugs = ["sofia-reyes", "mark-ellis", "jenna-park"] as const;
+export type AuthorSlug = (typeof authorSlugs)[number];
+
 export const legalSlugs = ["privacy", "terms"] as const;
 export type LegalSlug = (typeof legalSlugs)[number];
 
@@ -192,6 +195,11 @@ const titles = {
     "how-to-choose-a-mounting-option": "Choosing the right mounting option",
     "planning-electrical-for-outdoor-heating": "Planning electrical for outdoor heating",
   } satisfies Record<StorySlug, string>,
+  authors: {
+    "sofia-reyes": "Sofia Reyes",
+    "mark-ellis": "Mark Ellis",
+    "jenna-park": "Jenna Park",
+  } satisfies Record<AuthorSlug, string>,
   legal: { privacy: "Privacy", terms: "Terms" } satisfies Record<LegalSlug, string>,
 };
 export const routeTitles = titles;
@@ -237,6 +245,7 @@ export const routes: RouteDef[] = [
   { path: "/resources/technical-library", title: "Technical Library", template: "TechnicalLibrary", group: "Resources", section: "resources", parent: "Resources" },
   { path: "/resources/stories", title: "Content Hub", template: "StoriesListing", group: "Resources", section: "resources", parent: "Resources" },
   ...family(storySlugs, titles.stories, "/resources/stories", { template: "Article", group: "Resources", section: "resources", parent: "/resources/stories" }),
+  ...family(authorSlugs, titles.authors, "/resources/stories/authors", { template: "AuthorPage", group: "Resources", section: "resources", parent: "/resources/stories" }),
   { path: "/resources/videos", title: "Videos", template: "VideosPage", group: "Resources", section: "resources", parent: "Resources" },
 
   { path: "/support", title: "Support & Warranty", template: "ContentPage", group: "Resources", section: "resources", parent: "Resources" },
@@ -245,7 +254,8 @@ export const routes: RouteDef[] = [
   { path: "/support/contact", title: "Contact support", template: "FormPage", group: "Resources", section: "resources", parent: "/support" },
 
   { path: "/contact/expert", title: "Talk to an expert", template: "FormPage", group: "Global" },
-  { path: "/about", title: "About Infratech", template: "ContentPage", group: "Global", anchors: ["our-factory", "careers"] },
+  { path: "/about", title: "About Infratech", template: "ContentPage", group: "Global", anchors: ["careers"] },
+  { path: "/about/our-factory", title: "Our factory", template: "Factory", group: "Global", parent: "/about", anchors: ["factory-video"] },
   { path: "/search", title: "Search", template: "SearchResults", group: "Global" },
   ...family(legalSlugs, titles.legal, "/legal", { template: "ContentPage", group: "Global" }),
   { path: "/_sitemap", title: "Pages", template: "Dev index", group: "Global" },
@@ -318,6 +328,7 @@ export const href = {
     withQuery("/resources/technical-library", q),
   stories: () => "/resources/stories",
   story: (slug: StorySlug) => `/resources/stories/${slug}`,
+  author: (slug: AuthorSlug) => `/resources/stories/authors/${slug}`,
   videos: (q: { audience?: "pro" | "homeowner" } = {}) => withQuery("/resources/videos", q),
   support: () => "/support",
   faq: () => "/support/faq",
@@ -325,7 +336,8 @@ export const href = {
   contactSupport: (q: { product?: string; doc?: string } = {}) => withQuery("/support/contact", q),
   expert: (q: { product?: string; audience?: ContactAudience; from?: string } = {}) =>
     withQuery("/contact/expert", q),
-  about: (anchor?: "our-factory" | "careers") => withQuery("/about", {}, anchor),
+  about: (anchor?: "careers") => withQuery("/about", {}, anchor),
+  ourFactory: (anchor?: "factory-video") => withQuery("/about/our-factory", {}, anchor),
   search: (q?: string) => withQuery("/search", { q }),
   legal: (page: LegalSlug) => `/legal/${page}`,
   sitemap: () => "/_sitemap",

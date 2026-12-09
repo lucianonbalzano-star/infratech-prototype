@@ -2,9 +2,11 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { ProductCard } from "@/components/ProductCard";
+import { AuthorBio, AuthorByline } from "@/components/resources/Author";
 import { StoryCard, categoryLabel } from "@/components/resources/StoryCard";
 import { IllustrativeTag, ImagePlaceholder, Section } from "@/components/ui";
 import { selectProducts } from "@/content/products";
+import { getAuthor } from "@/content/authors";
 import { getStory, stories } from "@/content/stories";
 import { formatDate } from "@/lib/format";
 import { href, storySlugs } from "@/lib/routes";
@@ -21,6 +23,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 export default async function Page({ params }: Props) {
   const story = getStory((await params).slug);
   if (!story) notFound();
+  const author = getAuthor(story.author)!;
   const related = stories
     .filter((s) => s.slug !== story.slug)
     .sort((a, b) => Number(b.category === story.category) - Number(a.category === story.category))
@@ -35,6 +38,7 @@ export default async function Page({ params }: Props) {
           <p className="mt-4 flex flex-wrap items-center gap-2 text-sm text-muted">
             {categoryLabel(story)} · {formatDate(story.date)} · {story.readMinutes} min read <IllustrativeTag />
           </p>
+          <AuthorByline author={author} />
           <ImagePlaceholder label={`Image: ${story.title.toLowerCase()}`} className="mt-8 aspect-video" />
           <p className="mt-8 text-h3">{story.summary}</p>
           {story.body.map((block) => (
@@ -43,6 +47,7 @@ export default async function Page({ params }: Props) {
               <p className="mt-3">{block.text}</p>
             </div>
           ))}
+          <AuthorBio author={author} />
         </article>
       </Section>
       <Section code="S02" name="Related products" tone="panel">

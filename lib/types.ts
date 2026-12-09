@@ -1,4 +1,4 @@
-import type { ApplicationSlug, DocType, Mount, ProjectSlug, RoleSlug, StorySlug } from "@/lib/routes";
+import type { ApplicationSlug, AuthorSlug, DocType, Mount, ProjectSlug, RoleSlug, StorySlug } from "@/lib/routes";
 
 export type ProductCategory = "heaters" | "controls" | "automotive";
 
@@ -48,6 +48,18 @@ export type Story = {
   summary: string;
   body: { heading: string; text: string }[];
   products: string[];
+  author: AuthorSlug;
+};
+
+export type Author = {
+  slug: AuthorSlug;
+  name: string;
+  role: string;
+  /** Years at Infratech. */
+  years: number;
+  bio: string[];
+  expertise: string[];
+  credentials: string[];
 };
 
 export type Video = {
