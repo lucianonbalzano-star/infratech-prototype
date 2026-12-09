@@ -7,7 +7,7 @@ import { IllustrativeTag, ImagePlaceholder, Section } from "@/components/ui";
 import { stories } from "@/content/stories";
 import { href } from "@/lib/routes";
 
-export const metadata: Metadata = { title: "Stories & guides" };
+export const metadata: Metadata = { title: "Content Hub" };
 
 export default function Page() {
   const featured = stories[0];

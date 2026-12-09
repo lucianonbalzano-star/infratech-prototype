@@ -7,17 +7,14 @@ export function Footer() {
     <footer className="border-t border-line bg-white">
       <div className="container-page py-16">
         <div className="grid gap-10 md:grid-cols-12 md:gap-6">
-          <div className="md:col-span-4">
+          <div className="md:col-span-3">
             <Link href={href.home()} className="text-h3 font-bold tracking-tight">
               INFRATECH
             </Link>
             <p className="mt-3 max-w-60 text-sm text-muted">{footer.line}</p>
-            <Link href={footer.about.href} className="mt-3 inline-block py-1 text-sm font-medium hover:underline">
-              {footer.about.label}
-            </Link>
           </div>
           {footer.columns.map((column) => (
-            <nav key={column.title} aria-label={column.title} className="md:col-span-4">
+            <nav key={column.title} aria-label={column.title} className="md:col-span-3">
               <p className="mb-3 text-sm font-semibold">{column.title}</p>
               <ul>
                 {column.links.map((link) => (

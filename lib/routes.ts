@@ -235,7 +235,7 @@ export const routes: RouteDef[] = [
   { path: "/professionals/submittal-builder", title: "Submittal Builder", template: "SubmittalBuilder", group: "Professionals", section: "professionals", parent: "/professionals" },
 
   { path: "/resources/technical-library", title: "Technical Library", template: "TechnicalLibrary", group: "Resources", section: "resources", parent: "Resources" },
-  { path: "/resources/stories", title: "Stories & guides", template: "StoriesListing", group: "Resources", section: "resources", parent: "Resources" },
+  { path: "/resources/stories", title: "Content Hub", template: "StoriesListing", group: "Resources", section: "resources", parent: "Resources" },
   ...family(storySlugs, titles.stories, "/resources/stories", { template: "Article", group: "Resources", section: "resources", parent: "/resources/stories" }),
   { path: "/resources/videos", title: "Videos", template: "VideosPage", group: "Resources", section: "resources", parent: "Resources" },
 
@@ -245,7 +245,7 @@ export const routes: RouteDef[] = [
   { path: "/support/contact", title: "Contact support", template: "FormPage", group: "Resources", section: "resources", parent: "/support" },
 
   { path: "/contact/expert", title: "Talk to an expert", template: "FormPage", group: "Global" },
-  { path: "/about", title: "About Infratech", template: "ContentPage", group: "Global" },
+  { path: "/about", title: "About Infratech", template: "ContentPage", group: "Global", anchors: ["our-factory", "careers"] },
   { path: "/search", title: "Search", template: "SearchResults", group: "Global" },
   ...family(legalSlugs, titles.legal, "/legal", { template: "ContentPage", group: "Global" }),
   { path: "/_sitemap", title: "Pages", template: "Dev index", group: "Global" },
@@ -325,7 +325,7 @@ export const href = {
   contactSupport: (q: { product?: string; doc?: string } = {}) => withQuery("/support/contact", q),
   expert: (q: { product?: string; audience?: ContactAudience; from?: string } = {}) =>
     withQuery("/contact/expert", q),
-  about: () => "/about",
+  about: (anchor?: "our-factory" | "careers") => withQuery("/about", {}, anchor),
   search: (q?: string) => withQuery("/search", { q }),
   legal: (page: LegalSlug) => `/legal/${page}`,
   sitemap: () => "/_sitemap",

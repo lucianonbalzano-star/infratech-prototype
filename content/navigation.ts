@@ -140,7 +140,7 @@ export const megaMenus: MegaMenu[] = [
         title: "Ideas & examples",
         links: [
           { label: "Project gallery", href: href.projects() },
-          { label: "Stories & guides", href: href.stories() },
+          { label: "Content Hub", href: href.stories() },
           { label: "Videos", href: href.videos() },
         ],
       },
@@ -153,6 +153,14 @@ export const megaMenus: MegaMenu[] = [
           { label: "Support & Warranty", href: href.support() },
         ],
       },
+      {
+        title: "About us",
+        links: [
+          { label: "About Infratech", href: href.about() },
+          { label: "Our factory", href: href.about("our-factory") },
+          { label: "Careers", href: href.about("careers") },
+        ],
+      },
     ],
   },
 ];
@@ -161,7 +169,6 @@ export const headerCta: NavLink = { label: "Start your plan", href: href.freeHea
 
 export const footer = {
   line: "Heating systems, controls, and support from one Infratech team.",
-  about: { label: "About Infratech", href: href.about() },
   columns: [
     {
       title: "Explore",
@@ -177,9 +184,17 @@ export const footer = {
       ],
     },
     {
+      title: "About us",
+      links: [
+        { label: "About Infratech", href: href.about() },
+        { label: "Our factory", href: href.about("our-factory") },
+        { label: "Careers", href: href.about("careers") },
+      ],
+    },
+    {
       title: "Resources & Support",
       links: [
-        { label: "Stories & Guides", href: href.stories() },
+        { label: "Content Hub", href: href.stories() },
         { label: "Free Heating Plan", href: href.freeHeatingPlan() },
         { label: "Technical Library", href: href.library() },
         { label: "Videos", href: href.videos() },
