@@ -14,9 +14,8 @@ import { href, mountValues } from "@/lib/routes";
 const audiences = [
   { title: "A space at home", text: "Bring reliable warmth to a patio, deck, or outdoor room.", href: href.application("residential") },
   { title: "A commercial space", text: "Plan heating around your guests, layout, and day-to-day operation.", href: href.applications("commercial") },
-  { title: "A project for a client", text: "Find specification guidance, technical documents, and design support.", href: href.role("designers") },
+  { title: "A project for a client", text: "Find specification guidance, technical documents, and design support.", href: href.professionals() },
   { title: "Installation and service", text: "Find drawings, installation guides, and compatibility references.", href: href.role("installers-electricians") },
-  { title: "Dealers and distributors", text: "Find Trade Programs, resources, and partnership support.", href: href.role("dealers-distributors") },
 ];
 
 export default function HomePage() {
