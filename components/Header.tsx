@@ -9,6 +9,7 @@ import { href, sectionForPath, type SectionKey } from "@/lib/routes";
 import { ButtonLink, cx } from "@/components/ui";
 import { MegaPanel, DrawerGroup } from "@/components/MegaMenu";
 import { SearchOverlay } from "@/components/SearchOverlay";
+import { ExpertDialog } from "@/components/ExpertDialog";
 
 const HOVER_INTENT_MS = 150;
 
@@ -162,9 +163,7 @@ export function Header() {
           >
             <Search aria-hidden className="size-5" />
           </button>
-          <ButtonLink href={headerCta.href} className="max-lg:hidden">
-            {headerCta.label}
-          </ButtonLink>
+          <ExpertDialog label={headerCta.label} className="max-lg:hidden" />
           <button
             type="button"
             aria-label="Open menu"

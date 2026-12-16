@@ -1,8 +1,8 @@
 /** Figures, courses and program benefits are placeholders to be verified before launch. */
 export const performanceFigures = [
-  { value: "6,000W", label: "Highest single heater capacity in the sample range" },
+  { value: "6,000W", label: "Highest single heater capacity, enough to heat about an 11 × 11 ft area" },
   { value: "50+", label: "Years of heating engineering" },
-  { value: "3-year", label: "Warranty on heaters" },
+  { value: "3-year", label: "Warranty on heaters and controls" },
 ];
 
 export const certifications = [
@@ -40,6 +40,6 @@ export const panelComparison = {
     ["Interface", "0–10V DC dimming signal", "Relay or low-voltage switching input"],
     ["Zones", "Up to 6 per panel", "Up to 4 per panel"],
     ["Loads", "Up to 6,000W per zone", "Up to 6,000W per zone"],
-    ["Typical use", "Dimmed zones through a home platform", "On, off and level control by platform or switch"],
+    ["Typical use", "Dimmed zones through a home platform", "On, off, and level control by platform or switch"],
   ],
 };

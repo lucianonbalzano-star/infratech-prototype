@@ -9,6 +9,7 @@ export const integrations = [
   { value: "crestron", label: "Crestron" },
   { value: "lutron", label: "Lutron" },
   { value: "savant", label: "Savant" },
+  { value: "bond", label: "Bond" },
   { value: "voice", label: "Voice" },
 ] as const;
 export type Integration = (typeof integrations)[number]["value"];
@@ -23,8 +24,8 @@ export type Control = {
   detail: { title: string; body: string; overview: string; features: Feature[] };
 };
 
+/** All heaters work with all controls (client, Dec 15). */
 const allHeaters: HeaterSlug[] = ["sl-series", "c-cd-series", "w-wd-series", "motif-collection", "comfort-garage-heater"];
-const patioHeaters: HeaterSlug[] = ["sl-series", "c-cd-series", "w-wd-series", "motif-collection"];
 const everyPlatform: Integration[] = ["control4", "crestron", "lutron", "savant"];
 
 function control(
@@ -60,17 +61,17 @@ function control(
 }
 
 export const controls: Control[] = [
-  control("universal-control-packages", "Universal Control Packages", "Smart", [...everyPlatform, "voice"], patioHeaters,
+  control("universal-control-packages", "Universal Control Packages", "Smart", [...everyPlatform, "bond", "voice"], allHeaters,
     "Platform-ready control panels that connect heating to a smart home or building system.",
     "Heat that follows the system you already use.",
     "Accepts signals from home automation platforms and voice assistants.",
     "Scales from one zone to several, each with its own output level."),
-  control("home-management-systems", "Home Management Systems", "Smart Plus", everyPlatform, patioHeaters,
+  control("home-management-systems", "Home Management Systems", "Smart Plus", everyPlatform, allHeaters,
     "Zoned control with a dedicated interface for whole-home heating management.",
     "Manage every outdoor zone from one place.",
     "Low-voltage interface for dimming and scheduling through a home platform.",
     "Designed for several independent zones across patios and terraces."),
-  control("solid-state-control-packages", "Solid State Control Packages", "Simple Plus", ["control4", "lutron", "voice"], patioHeaters,
+  control("solid-state-control-packages", "Solid State Control Packages", "Simple Plus", ["control4", "lutron", "voice"], allHeaters,
     "Variable output control in a straightforward wall-mounted package.",
     "Set the heat level the moment calls for.",
     "A wall control with variable output, with optional platform connection.",
@@ -90,12 +91,12 @@ export const controls: Control[] = [
     "One switch, warmth where you need it.",
     "A rated on and off switch.",
     "One switch per circuit."),
-  control("duplex-stack-switches", "Duplex/Stack Switches", "Switches", [], ["c-cd-series", "w-wd-series", "motif-collection"],
+  control("duplex-stack-switches", "Duplex/Stack Switches", "Switches", [], allHeaters,
     "Stacked switches for running dual element heaters at different levels.",
     "Two elements, your choice of warmth.",
     "Separate switches for each element, mounted in one stack.",
     "Gives dual element heaters two levels of output."),
-  control("inf-input-regulators", "INF Input Regulators", "Value", [], ["c-cd-series", "w-wd-series", "comfort-garage-heater"],
+  control("inf-input-regulators", "INF Input Regulators", "Value", [], allHeaters,
     "Cycling regulators that adjust average heat output with a single dial.",
     "Turn the dial to fit the weather.",
     "A dial that cycles power to adjust average output.",

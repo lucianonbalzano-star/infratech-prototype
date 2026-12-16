@@ -14,20 +14,20 @@ type Props = {
 const variants = {
   default: {
     title: "Let's work out the right heat for your space.",
-    text: "Tell us about your project, and we'll take it from there, including the heater and the electrical requirements.",
-    primary: { label: "Request a free heating plan", href: href.freeHeatingPlan() },
-    secondary: { label: "Talk to our team", href: href.expert() },
+    text: "Share your project details, and we'll put together everything you need: a heat coverage map plus the right heaters, controls, and accessories.",
+    primary: { label: "Request a complimentary heating plan", href: href.freeHeatingPlan() },
+    secondary: { label: "Talk to a heating expert", href: href.expert() },
   },
   commercial: {
     title: "Let's work out the right heat for your venue.",
-    text: "Tell us about your seating, your busiest nights, and the evenings you'd like back. Our commercial team will help you plan the coverage and the investment.",
+    text: "Tell us about your seating, your busiest nights, and the evenings you'd like back. Our commercial team will help you plan the heat coverage and the investment.",
     primary: { label: "Talk to our commercial team", href: href.expert({ audience: "commercial" }) },
     secondary: { label: "Review the investment", href: href.roiReview() },
   },
   pro: {
     title: "Specify the right heat for your next project.",
     text: "Bring us drawings, dimensions, or an early idea. We can help with placement, controls, and documentation.",
-    primary: { label: "Talk to our team", href: href.expert({ audience: "trade" }) },
+    primary: { label: "Talk to our heating experts", href: href.expert({ audience: "trade" }) },
     secondary: { label: "Start a project with Design Assist", href: href.designAssist() },
   },
   support: {

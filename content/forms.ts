@@ -18,7 +18,7 @@ export const freeHeatingPlanSteps: FormStep[] = [
     name: "Your space",
     fields: [
       { name: "spaceType", label: "Space type", type: "select", required: true, options: opts("Covered patio", "Open patio", "Pergola", "Deck", "Rooftop", "Other") },
-      { name: "size", label: "Approximate size", type: "text", required: true, hint: "For example, 20 x 14 ft.", half: true },
+      { name: "size", label: "Dimensions of your space", type: "text", required: true, hint: "Length × width, for example, 20 × 14 ft.", half: true },
       { name: "height", label: "Ceiling or mounting height", type: "text", required: true, hint: "For example, 9 ft.", half: true },
       { name: "cover", label: "Covered or open", type: "radio", required: true, options: opts("Covered", "Open") },
     ],
@@ -46,7 +46,7 @@ export const freeHeatingPlanSteps: FormStep[] = [
 
 export const freeHeatingPlanConfirmation: Confirmation = {
   title: "Thanks. We have your project.",
-  body: "Our team will review your space and follow up with a heating layout to discuss.",
+  body: "Our team will review your space and follow up with a heat coverage map and layout plan.",
   links: [
     { label: "Project gallery", href: href.projects() },
     { label: "Heaters", href: href.heaters() },
@@ -88,7 +88,7 @@ export const expertSteps: FormStep[] = [
     fields: [
       {
         name: "audience",
-        label: "I am a…",
+        label: "I’m a…",
         type: "radio",
         required: true,
         options: [
@@ -118,7 +118,7 @@ export const expertConfirmations: Record<ContactAudience, Confirmation> = {
   },
   commercial: {
     title: "Thanks. Our commercial team has your message.",
-    body: "We will follow up about coverage, zoning and operation for your venue.",
+    body: "We will follow up about heat coverage, zoning, and operation for your venue.",
     links: [
       { label: "Commercial applications", href: href.applications("commercial") },
       { label: "Commercial ROI Review", href: href.roiReview() },
@@ -213,6 +213,7 @@ export const partnershipSteps: FormStep[] = [
     name: "Inquiry",
     fields: [
       { name: "business", label: "Business name", type: "text", required: true, autoComplete: "organization" },
+      { name: "businessType", label: "Business type", type: "select", required: true, options: opts("Dealer", "Distributor", "Wholesaler", "E-commerce") },
       { name: "market", label: "Market", type: "text", required: true, hint: "Region or customers you serve." },
       name,
       email,

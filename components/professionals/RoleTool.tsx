@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { LibrarySearch } from "@/components/professionals/LibrarySearch";
 import { PartnershipForm } from "@/components/professionals/InquiryForms";
-import { MountingTile } from "@/components/Mounting";
+import { CoastNote, MountingTile } from "@/components/Mounting";
 import { ButtonLink, IllustrativeTag } from "@/components/ui";
 import { mounting } from "@/content/mounting";
 import { panelComparison, platforms } from "@/content/professionals";
@@ -17,37 +17,36 @@ const phases = [
   {
     phase: "Schematic design",
     question: "Where do heaters go, and what do they cover?",
-    content: "BIM and CAD files to place in early drawings, plus placement and coverage in Design Assist.",
+    content: "BIM and CAD files to place in early drawings, plus placement and heat coverage in Design Assist.",
     link: { label: "Download BIM, CAD & Revit", href: href.library({ type: "bim-cad-revit", audience: "designers" }) },
     second: { label: "Open Design Assist", href: href.designAssist() },
   },
   {
     phase: "Design development",
     question: "Does it coordinate with the ceiling plan?",
-    content: "Reflected ceiling plan coordination with lighting, fans, fire sprinklers, materials and structure, plus controls and electrical.",
+    content: "Coordinate heaters with lighting, fans, sprinklers, and structure on the reflected ceiling plan, along with controls and electrical.",
     link: { label: "Mounting and placement guide", href: href.library({ type: "design-guide", audience: "designers" }) },
     second: { label: "Compare controls", href: href.controls() },
   },
   {
     phase: "Construction documents",
     question: "Do I have everything for the drawing set?",
-    content: "3-part specifications, spec sheets, drawings and Revit families by model.",
+    content: "3-part specifications, spec sheets, drawings, and Revit families by model.",
     link: { label: "Download 3-part specs", href: href.library({ type: "three-part-spec", audience: "designers" }) },
   },
   {
     phase: "Bidding",
     question: "Can the owner and contractor validate the selection?",
-    content: "Thorough specs and a submittal package the project team can review.",
+    content: "Complete specs and a submittal package the project team can review.",
     link: { label: "Build a submittal", href: href.submittalBuilder() },
   },
 ];
 
 const fit = [
-  { condition: "Flat ceiling, flush finish", mount: "Flush Mount", note: "Needs a 7 in ceiling cavity." },
+  { condition: "Flat ceiling, flush finish", mount: "Flush Mount", note: "Needs a 7-in ceiling cavity." },
   { condition: "Sloped or vaulted ceiling", mount: "Ceiling Mount or Drop Pole Mount", note: "Flush Mount is not available on sloped ceilings." },
   { condition: "High or open-beam ceiling", mount: "Drop Pole Mount", note: "Brings the heater down to 8–10 ft." },
-  { condition: "No overhead structure", mount: "Wall Mount or Pole Mount", note: "Keep 12 in below any ceiling above." },
-  { condition: "Coastal site", mount: "Marine UpGrade", note: "316 stainless steel with the chosen mount." },
+  { condition: "No overhead structure", mount: "Wall Mount or Pole Mount", note: "Keep 12 in. of clearance below any ceiling above." },
 ];
 
 function Designers() {
@@ -77,7 +76,7 @@ function Designers() {
       <div className="mt-16 grid gap-8 lg:grid-cols-12 lg:gap-6">
         <div className="lg:col-span-4">
           <h2 className="h2">Will it fit the design?</h2>
-          <p className="mt-3">Choose the mount from the ceiling you are drawing. If none fits, we will look at it with you.</p>
+          <p className="mt-3">Choose the mount from the ceiling you are drawing. If none fits, we’ll work it out with you.</p>
           <ButtonLink href={href.expert({ audience: "trade", from: "designers" })} variant="secondary" className="mt-6">
             Request specification assistance
           </ButtonLink>
@@ -104,6 +103,7 @@ function Designers() {
               ))}
             </tbody>
           </table>
+          <CoastNote />
         </div>
       </div>
     </>
@@ -113,19 +113,20 @@ function Designers() {
 function Installers() {
   return (
     <>
-      <h2 className="h2 mb-6">Find the document for your model.</h2>
+      <h2 className="h2 mb-6">Find the document for your heater.</h2>
       <LibrarySearch />
       <ButtonLink href={href.heaters()} variant="secondary" className="mt-4">
         Compare systems
       </ButtonLink>
       <h3 className="h3 mb-4 mt-12">Mounting options</h3>
-      <ul className="grid grid-cols-2 gap-3 md:grid-cols-3 lg:grid-cols-6">
+      <ul className="grid grid-cols-2 gap-3 md:grid-cols-3 lg:grid-cols-5">
         {mountValues.map((value) => (
           <li key={value}>
             <MountingTile value={value} showTrade />
           </li>
         ))}
       </ul>
+      <CoastNote />
     </>
   );
 }
@@ -184,10 +185,10 @@ function Builders() {
       <h2 className="h2 mb-6">Choose how to plan it</h2>
       <ul className="grid gap-6 md:grid-cols-2">
         <li className="flex flex-col items-start border border-line bg-white p-6">
-          <h3 className="h3">We plan it with you</h3>
-          <p className="mb-6 mt-2 text-muted">Send drawings and our team proposes positions, mounting and controls.</p>
+          <h3 className="h3">Have our team plan it for you</h3>
+          <p className="mb-6 mt-2 text-muted">Send drawings and our team proposes positions, mounting, and controls.</p>
           <ButtonLink href={href.freeHeatingPlan()} className="mt-auto">
-            Free Heating Plan
+            Complimentary heating plan
           </ButtonLink>
         </li>
         <li className="flex flex-col items-start border border-line bg-white p-6">
@@ -199,7 +200,7 @@ function Builders() {
         </li>
       </ul>
       <h3 className="h3 mb-4 mt-12">Mounting options and clearances</h3>
-      <ul className="grid grid-cols-2 gap-3 md:grid-cols-3 lg:grid-cols-6">
+      <ul className="grid grid-cols-2 gap-3 md:grid-cols-3 lg:grid-cols-5">
         {mounting.map((option) => (
           <li key={option.value}>
             <MountingTile
@@ -214,6 +215,7 @@ function Builders() {
           </li>
         ))}
       </ul>
+      <CoastNote variant="build" />
     </>
   );
 }

@@ -43,7 +43,7 @@ export function DesignAssistPromo({
   code,
   series,
   title = "Plan the heat around your space.",
-  text = "See where heaters work best for seating, dining, and gathering areas in your layout.",
+  text = "Place heaters in your layout, try mounts and sizes, and see the heat coverage take shape.",
   label = "Try Design Assist",
 }: {
   code: string;

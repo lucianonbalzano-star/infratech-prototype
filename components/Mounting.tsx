@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { getMounting } from "@/content/mounting";
+import { coastLine, getMounting } from "@/content/mounting";
 import { href, type Mount } from "@/lib/routes";
 import { cx } from "@/components/ui";
 
@@ -48,14 +48,6 @@ const drawings: Record<Mount, React.ReactNode> = {
       <path d="M49 66 L59 62 L69 66 L59 70 Z" />
     </>
   ),
-  "coastal-marine": (
-    <>
-      {ceiling}
-      <path d="M44 21 V32 M74 31 V42" />
-      <g transform="translate(0 4)">{bar}</g>
-      <path d="M14 66 q8 -6 16 0 t16 0 t16 0 t16 0 t16 0 t16 0" />
-    </>
-  ),
 };
 
 export function MountingIcon({ type, className }: { type: Mount; className?: string }) {
@@ -76,7 +68,7 @@ export function MountingIcon({ type, className }: { type: Mount; className?: str
 }
 
 /**
- * One tile, two behaviors: a link to the filtered heater listing (default),
+ * One tile, two behaviors: a link to the mounting option page (default),
  * or a multi-select toggle when `onToggle` is given.
  */
 export function MountingTile({
@@ -117,8 +109,20 @@ export function MountingTile({
     );
   }
   return (
-    <Link href={href.heaters({ mount: value })} className={classes}>
+    <Link href={href.mountingOption(value)} className={classes}>
       {content}
     </Link>
+  );
+}
+
+/** Marine UpGrade is an upgrade, not a mount: a line under every set of mounting tiles. */
+export function CoastNote({ variant = "install", className }: { variant?: keyof typeof coastLine; className?: string }) {
+  return (
+    <p className={cx("mt-4 text-sm", className)}>
+      {coastLine[variant]}{" "}
+      <Link href={href.accessory("marine-upgrade")} className="font-medium underline underline-offset-4">
+        About Marine UpGrade
+      </Link>
+    </p>
   );
 }

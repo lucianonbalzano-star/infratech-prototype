@@ -16,7 +16,7 @@ export default function Page() {
       path="/professionals/product-performance"
       eyebrow="Technical guidance"
       title="Know how the heat performs."
-      intro="How electric infrared heating works, what coverage to expect, and the references to check before you specify."
+      intro="How electric infrared heating works, what heat coverage to expect, and the references to check before you specify."
       closing="pro"
       sections={[
         {
@@ -76,7 +76,7 @@ export default function Page() {
         {
           title: "Durability and serviceability",
           text: [
-            "Heaters are hand-built in the USA for year-round outdoor use, with a Marine UpGrade option in 316 stainless steel for coastal sites.",
+            "Heaters are hand-built in the USA for year-round use indoors and out. Near the coast, add Marine UpGrade in 316 stainless steel to any mount.",
             "Replacement parts and technical support help keep installed systems running.",
           ],
         },

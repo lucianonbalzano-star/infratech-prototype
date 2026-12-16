@@ -21,7 +21,7 @@ export default function Page() {
         title="Still have a question?"
         text="Send us your model number and question, or tell us about your project."
         primary={{ label: "Contact support", href: href.contactSupport() }}
-        secondary={{ label: "Talk to an expert", href: href.expert() }}
+        secondary={{ label: "Talk to a heating expert", href: href.expert() }}
       />
     </>
   );

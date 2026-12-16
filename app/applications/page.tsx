@@ -35,8 +35,8 @@ export default function ApplicationsPage() {
       <PageHero
         variant="simple"
         breadcrumbPath="/applications"
-        title="Consider this your warm welcome."
-        body={<p>Electric infrared heaters and controls for homes, hospitality, venues, and workspaces. Start with the place you want people to enjoy.</p>}
+        title="Heat for every space people gather."
+        body={<p>Electric infrared heaters and controls for homes, commercial spaces, and workspaces, indoors and out. Start with the space you want people to enjoy.</p>}
       />
       <Section code="S02" name="At home" id="at-home" tone="panel">
         <h2 className="h2 mb-8">At home</h2>

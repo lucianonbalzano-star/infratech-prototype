@@ -89,7 +89,7 @@ export default async function Page({ params }: Props) {
         code="S04"
         title={`Have a question for ${author.name.split(" ")[0]}?`}
         text="Our team can help with your space, your heater, and the details in between."
-        primary={{ label: "Talk to our team", href: href.expert() }}
+        primary={{ label: "Talk to a heating expert", href: href.expert() }}
         secondary={{ label: "Back to the Content Hub", href: href.stories() }}
       />
     </>

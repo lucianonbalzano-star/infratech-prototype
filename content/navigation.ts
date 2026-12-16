@@ -28,6 +28,8 @@ export const megaMenus: MegaMenu[] = [
         links: [
           { label: "Heaters", href: href.heaters() },
           { label: "Controls", href: href.controls() },
+          { label: "Mounting options", href: href.mountingOptions() },
+          { label: "Accessories", href: href.accessories() },
           { label: "Automotive", href: href.automotive() },
         ],
       },
@@ -74,13 +76,13 @@ export const megaMenus: MegaMenu[] = [
     label: "Planning",
     leadCard: {
       title: "Design your space",
-      card: { title: "Design assist", text: "Try heater positions in your own layout", href: href.designAssist() },
+      card: { title: "Design Assist", text: "Plan heat coverage around the activity zones in your layout", href: href.designAssist() },
     },
     columns: [
       {
         title: "Start now",
         links: [
-          { label: "Free Heating Plan", href: href.freeHeatingPlan(), helper: "Have our team design a layout with you" },
+          { label: "Complimentary heating plan", href: href.freeHeatingPlan(), helper: "Have our team plan it for you" },
           { label: "Commercial ROI Review", href: href.roiReview(), helper: "Review the investment for a commercial space" },
         ],
       },
@@ -164,7 +166,7 @@ export const megaMenus: MegaMenu[] = [
   },
 ];
 
-export const headerCta: NavLink = { label: "Start your plan", href: href.freeHeatingPlan() };
+export const headerCta: NavLink = { label: "Talk to a heating expert", href: href.expert() };
 
 export const footer = {
   line: "Heating systems, controls, and support from one Infratech team.",
@@ -174,12 +176,14 @@ export const footer = {
       links: [
         { label: "Heaters", href: href.heaters() },
         { label: "Controls", href: href.controls() },
+        { label: "Mounting options", href: href.mountingOptions() },
+        { label: "Accessories", href: href.accessories() },
         { label: "Automotive", href: href.automotive() },
         { label: "Applications", href: href.applications() },
         { label: "Design Assist", href: href.designAssist() },
-        { label: "For Professionals", href: href.professionals() },
-        { label: "Dealers & Partners", href: href.role("dealers-distributors") },
-        { label: "Talk to an Expert", href: href.expert() },
+        { label: "For professionals", href: href.professionals() },
+        { label: "Dealers & partners", href: href.role("dealers-distributors") },
+        { label: "Talk to a heating expert", href: href.expert() },
       ],
     },
     {
@@ -194,13 +198,13 @@ export const footer = {
       title: "Resources & Support",
       links: [
         { label: "Content Hub", href: href.stories() },
-        { label: "Free Heating Plan", href: href.freeHeatingPlan() },
-        { label: "Technical Library", href: href.library() },
+        { label: "Complimentary heating plan", href: href.freeHeatingPlan() },
+        { label: "Technical library", href: href.library() },
         { label: "Videos", href: href.videos() },
         { label: "FAQs", href: href.faq() },
-        { label: "Technical Support & Contact", href: href.contactSupport() },
-        { label: "Warranty & Registration", href: href.register() },
-        { label: "Support & Warranty", href: href.support() },
+        { label: "Technical support & contact", href: href.contactSupport() },
+        { label: "Warranty & registration", href: href.register() },
+        { label: "Support & warranty", href: href.support() },
       ],
     },
   ] satisfies NavColumn[],

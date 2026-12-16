@@ -105,7 +105,7 @@ export function Coverage({ slug, name, wattages, coverage, section, elements, ar
   };
 
   const rows: [string, string][] = [
-    ["Coverage dimensions", `${depth} x ${width} ft`],
+    ["Heat coverage dimensions", `${depth} x ${width} ft`],
     [heightLabel, data.mountHeightFt],
     ["Dimensions (W x H x D)", `${data.lengthIn} in x ${section.height} x ${section.depth}`],
     ["Power", formatWatts(watts)],

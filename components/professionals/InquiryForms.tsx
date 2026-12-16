@@ -8,7 +8,7 @@ export function PartnershipForm() {
     <Stepper
       label="Partnership inquiry"
       steps={partnershipSteps}
-      submitLabel="Talk to our channel team"
+      submitLabel="Send inquiry"
       confirmation={tradeConfirmation("Thanks. Our channel team has your inquiry.", "We will follow up about your business and market.")}
     />
   );

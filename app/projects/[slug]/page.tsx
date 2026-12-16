@@ -34,9 +34,9 @@ export default async function ProjectPage({ params }: Props) {
     .slice(0, 3);
 
   const story = [
-    ["The space", project.story.space],
+    ["The setting", project.story.space],
     ["What they needed", project.story.need],
-    ["The solution", project.story.solution],
+    ["What we designed", project.story.solution],
   ];
 
   return (

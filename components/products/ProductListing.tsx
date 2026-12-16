@@ -3,14 +3,15 @@ import { CategoryCard } from "@/components/CategoryCard";
 import { ClosingCTA } from "@/components/ClosingCTA";
 import { SectionHeader } from "@/components/SectionHeader";
 import { ButtonLink, Section } from "@/components/ui";
-import { categories } from "@/content/categories";
+import { categories, productSections } from "@/content/categories";
 import { href } from "@/lib/routes";
 import type { ProductCategory } from "@/lib/types";
+import { ControlChooser } from "./ControlChooser";
 import { ListingResults } from "./ListingResults";
 
 export function ProductListing({ category }: { category: ProductCategory }) {
   const current = categories[category];
-  const others = Object.values(categories).filter((c) => c.key !== category);
+  const others = productSections.filter((c) => c.key !== category);
 
   return (
     <>
@@ -23,6 +24,8 @@ export function ProductListing({ category }: { category: ProductCategory }) {
         </div>
       </Section>
 
+      {category === "controls" && <ControlChooser />}
+
       <ListingResults category={category} />
 
       <Section code="S04" name="Help banner" tone="panel">
@@ -34,9 +37,9 @@ export function ProductListing({ category }: { category: ProductCategory }) {
               <ButtonLink href={href.designAssist()}>Open Design Assist</ButtonLink>
             </div>
             <div>
-              <p className="mb-2 font-medium">Have our team plan it with you</p>
+              <p className="mb-2 font-medium">Have our team plan it for you</p>
               <ButtonLink href={href.freeHeatingPlan()} variant="secondary">
-                Free Heating Plan
+                Request a complimentary heating plan
               </ButtonLink>
             </div>
           </div>
@@ -44,8 +47,8 @@ export function ProductListing({ category }: { category: ProductCategory }) {
       </Section>
 
       <Section code="S05" name="Other categories">
-        <SectionHeader title="Explore the rest of the system." />
-        <ul className="grid gap-6 md:grid-cols-2">
+        <SectionHeader title="Explore the rest of our products." />
+        <ul className="grid gap-6 md:grid-cols-2 lg:grid-cols-4">
           {others.map((other) => (
             <li key={other.key}>
               <CategoryCard image={other.image} title={other.name} text={other.text} href={other.href} linkLabel={other.linkLabel} />

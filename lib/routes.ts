@@ -25,6 +25,9 @@ export const controlSlugs = [
 ] as const;
 export type ControlSlug = (typeof controlSlugs)[number];
 
+export const accessorySlugs = ["motif-fascias", "mounting-hardware", "marine-upgrade"] as const;
+export type AccessorySlug = (typeof accessorySlugs)[number];
+
 export const automotiveSlugs = ["mobile-curing-stand", "shop-bay-heater", "detail-bay-panel"] as const;
 export type AutomotiveSlug = (typeof automotiveSlugs)[number];
 
@@ -84,7 +87,6 @@ export const mountValues = [
   "wall",
   "high-ceiling",
   "pole",
-  "coastal-marine",
 ] as const;
 export type Mount = (typeof mountValues)[number];
 
@@ -99,6 +101,7 @@ export const docTypeValues = [
   "design-guide",
   "warranty",
   "three-part-spec",
+  "marketing-assets",
 ] as const;
 export type DocType = (typeof docTypeValues)[number];
 /** URL-only alias that selects BIM, CAD and Revit together. */
@@ -154,6 +157,18 @@ const titles = {
     "inf-input-regulators": "INF Input Regulators",
     "custom-controls": "Custom Controls",
   } satisfies Record<ControlSlug, string>,
+  mounting: {
+    "under-ceiling": "Ceiling Mount",
+    "recessed-ceiling": "Flush Mount",
+    wall: "Wall Mount",
+    "high-ceiling": "Drop Pole Mount",
+    pole: "Pole Mount",
+  } satisfies Record<Mount, string>,
+  accessories: {
+    "motif-fascias": "Motif fascias",
+    "mounting-hardware": "Mounting hardware",
+    "marine-upgrade": "Marine UpGrade",
+  } satisfies Record<AccessorySlug, string>,
   automotive: {
     "mobile-curing-stand": "Mobile Curing Stand",
     "shop-bay-heater": "Shop Bay Heater",
@@ -220,6 +235,10 @@ export const routes: RouteDef[] = [
   ...family(heaterSlugs, titles.heaters, "/products/heaters", { template: "ProductDetail", group: "Products", section: "products", parent: "/products/heaters" }),
   { path: "/products/controls", title: "Controls", template: "ProductListing", group: "Products", section: "products", parent: "Products" },
   ...family(controlSlugs, titles.controls, "/products/controls", { template: "ProductDetail (controls)", group: "Products", section: "products", parent: "/products/controls" }),
+  { path: "/products/mounting-options", title: "Mounting options", template: "MountingListing", group: "Products", section: "products", parent: "Products" },
+  ...family(mountValues, titles.mounting, "/products/mounting-options", { template: "MiniDetail (mounting)", group: "Products", section: "products", parent: "/products/mounting-options" }),
+  { path: "/products/accessories", title: "Accessories", template: "AccessoriesListing", group: "Products", section: "products", parent: "Products" },
+  ...family(accessorySlugs, titles.accessories, "/products/accessories", { template: "MiniDetail (accessory)", group: "Products", section: "products", parent: "/products/accessories" }),
   { path: "/products/automotive", title: "Automotive", template: "ProductListing", group: "Products", section: "products", parent: "Products" },
   ...family(automotiveSlugs, titles.automotive, "/products/automotive", { template: "ProductDetail (automotive)", group: "Products", section: "products", parent: "/products/automotive" }),
 
@@ -230,7 +249,7 @@ export const routes: RouteDef[] = [
   ...family(projectSlugs, titles.projects, "/projects", { template: "ProjectDetail", group: "Applications", section: "resources", parent: "/projects" }),
 
   { path: "/planning/design-assist", title: "Design Assist", template: "DesignAssist", group: "Planning", section: "planning", parent: "Planning" },
-  { path: "/planning/free-heating-plan", title: "Free Heating Plan", template: "FormPage", group: "Planning", section: "planning", parent: "Planning" },
+  { path: "/planning/free-heating-plan", title: "Complimentary Heating Plan", template: "FormPage", group: "Planning", section: "planning", parent: "Planning" },
   { path: "/planning/commercial-roi-review", title: "Commercial ROI Review", template: "FormPage", group: "Planning", section: "planning", parent: "Planning" },
 
   { path: "/professionals", title: "Professionals", template: "ProfessionalsHub", group: "Professionals", section: "professionals" },
@@ -253,7 +272,7 @@ export const routes: RouteDef[] = [
   { path: "/support/register", title: "Warranty & registration", template: "FormPage", group: "Resources", section: "resources", parent: "/support" },
   { path: "/support/contact", title: "Contact support", template: "FormPage", group: "Resources", section: "resources", parent: "/support" },
 
-  { path: "/contact/expert", title: "Talk to an expert", template: "FormPage", group: "Global" },
+  { path: "/contact/expert", title: "Talk to a heating expert", template: "FormPage", group: "Global" },
   { path: "/about", title: "About Infratech", template: "ContentPage", group: "Global", anchors: ["careers"] },
   { path: "/about/our-factory", title: "Our factory", template: "Factory", group: "Global", parent: "/about", anchors: ["factory-video"] },
   { path: "/search", title: "Search", template: "SearchResults", group: "Global" },
@@ -305,6 +324,10 @@ export const href = {
     withQuery("/products/heaters", q),
   controls: () => "/products/controls",
   automotive: () => "/products/automotive",
+  mountingOptions: () => "/products/mounting-options",
+  mountingOption: (mount: Mount) => `/products/mounting-options/${mount}`,
+  accessories: () => "/products/accessories",
+  accessory: (slug: AccessorySlug) => `/products/accessories/${slug}`,
   heater: (slug: HeaterSlug) => `/products/heaters/${slug}`,
   control: (slug: ControlSlug) => `/products/controls/${slug}`,
   automotiveProduct: (slug: AutomotiveSlug) => `/products/automotive/${slug}`,

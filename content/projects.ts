@@ -57,7 +57,7 @@ export const projects: Project[] = [
     "Marine UpGrade heaters on the facade with switched elements and a closing timer."),
   project("vineyard-dining-patio", "restaurants", ["w-wd-series", "c-cd-series", "inf-input-regulators"],
     "Sample location, Napa Valley", "Placeholder architecture office",
-    "A concept patio with heating recessed into the ceiling.",
+    "Heating recessed into the ceiling of a covered dining patio.",
     "A covered dining patio overlooking planted rows.",
     "A calm ceiling and even comfort across several table groups.",
     "Recessed heaters over each table group with output regulators."),

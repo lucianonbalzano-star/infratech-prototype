@@ -60,11 +60,11 @@ export function FreeHeatingPlanForm() {
         return (
           <Stepper
             key={params.toString() ? "prefilled" : "empty"}
-            label="Free Heating Plan"
+            label="Complimentary heating plan"
             steps={freeHeatingPlanSteps}
             initialValues={c.values}
             prefills={c.prefills}
-            submitLabel="Request my free heating plan"
+            submitLabel="Request my complimentary heating plan"
             confirmation={freeHeatingPlanConfirmation}
           />
         );
@@ -106,7 +106,7 @@ export function ExpertForm() {
         return (
           <Stepper
             key={params.toString() ? "prefilled" : "empty"}
-            label="Talk to an expert"
+            label="Talk to a heating expert"
             steps={expertSteps}
             initialValues={c.values}
             prefills={c.prefills}

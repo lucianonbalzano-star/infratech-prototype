@@ -16,6 +16,7 @@ export const docTypeLabels: Record<DocType, string> = {
   "design-guide": "Design guide",
   warranty: "Warranty",
   "three-part-spec": "3-part specification",
+  "marketing-assets": "Marketing assets",
 };
 
 const formats: Record<DocType, Doc["format"]> = {
@@ -29,6 +30,7 @@ const formats: Record<DocType, Doc["format"]> = {
   "design-guide": "PDF",
   warranty: "PDF",
   "three-part-spec": "DOCX",
+  "marketing-assets": "ZIP",
 };
 
 const audiences: Record<DocType, RoleSlug[]> = {
@@ -42,6 +44,7 @@ const audiences: Record<DocType, RoleSlug[]> = {
   "design-guide": ["designers", "builders", "smart-home-integrators"],
   warranty: ["dealers-distributors", "installers-electricians"],
   "three-part-spec": ["designers", "builders"],
+  "marketing-assets": ["dealers-distributors", "designers", "builders"],
 };
 
 let index = 0;
@@ -64,14 +67,14 @@ function doc(product: string | null, name: string, type: DocType): Doc {
   };
 }
 
-const heaterTypes: DocType[] = ["installation-guide", "spec-sheet", "three-part-spec", "bim", "cad", "revit", "wiring-diagram"];
-const panelTypes: DocType[] = ["installation-guide", "spec-sheet", "wiring-diagram"];
+const heaterTypes: DocType[] = ["bim", "cad", "revit", "marketing-assets", "spec-sheet", "installation-guide", "three-part-spec", "wiring-diagram"];
+const panelTypes: DocType[] = ["marketing-assets", "spec-sheet", "installation-guide", "wiring-diagram"];
 
 export const documents: Doc[] = [
   ...heaters.flatMap((h) => heaterTypes.map((type) => doc(h.slug, h.name, type))),
   ...controls.flatMap((c) => panelTypes.map((type) => doc(c.slug, c.name, type))),
   ...automotive.flatMap((a) => panelTypes.map((type) => doc(a.slug, a.name, type))),
-  ...["Residential heating", "Commercial heating", "Controls", "Coastal and marine"].map((n) => doc(null, n, "brochure")),
+  ...["Residential heating", "Commercial heating", "Controls", "Coastal and Marine UpGrade"].map((n) => doc(null, n, "brochure")),
   ...["Mounting and placement", "Recessed ceiling planning", "Zone control"].map((n) => doc(null, n, "design-guide")),
   doc(null, "Infratech limited", "warranty"),
 ];

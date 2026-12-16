@@ -114,7 +114,7 @@ function View({
                   Reset filters
                 </button>
                 <ButtonLink href={href.expert()} variant="secondary">
-                  Talk to an expert
+                  Talk to a heating expert
                 </ButtonLink>
               </div>
             </div>

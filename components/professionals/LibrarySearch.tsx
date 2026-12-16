@@ -31,7 +31,7 @@ export function LibrarySearch() {
           list="model-options"
           value={text}
           onChange={(e) => setText(e.target.value)}
-          placeholder="For example, W/WD-Series"
+          placeholder="Search by model, series, or document"
           className="min-h-12 w-full border border-line bg-white px-3 placeholder:text-muted"
         />
         <datalist id="model-options">

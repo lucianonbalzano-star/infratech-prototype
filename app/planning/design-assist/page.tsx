@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { FAQAccordion } from "@/components/FAQAccordion";
 import { PageHero } from "@/components/PageHero";
-import { StartingChip } from "@/components/planning/StartingChip";
+import { ProjectTypeChoice } from "@/components/planning/ProjectTypeChoice";
 import { ButtonLink, Section } from "@/components/ui";
 import { designAssistFaqs } from "@/content/faqs";
 import { href } from "@/lib/routes";
@@ -9,9 +9,10 @@ import { href } from "@/lib/routes";
 export const metadata: Metadata = { title: "Design Assist" };
 
 const steps = [
-  ["Draw your layout", "Add walls, ceiling height, and the places people gather."],
-  ["Place your heaters", "Try positions and mounting options, and see approximate coverage."],
-  ["Share your plan", "Save a layout and product list to share with your installer."],
+  ["Sketch your space", "Set up walls, ceiling height, and the activity zones where people gather, like the dining table or the patio bar."],
+  ["Place your heaters", "Try positions and mounting options, and see the approximate heat coverage for each zone."],
+  ["Generate a heating plan", "Get recommended heaters, controls, and accessories, with the mounting and configuration that best fit your activity zones."],
+  ["Share your plan", "Save the plan and product list to share with your installer or our team."],
 ];
 
 export default function DesignAssistPage() {
@@ -21,11 +22,16 @@ export default function DesignAssistPage() {
         variant="simple"
         breadcrumbPath="/planning/design-assist"
         eyebrow="Design Assist"
-        title="Find the right spot for every heater."
-        body={<p>Sketch your layout, try heater positions, and see the warmth take shape before you choose a mounting plan.</p>}
+        title="Picture your space, warm all evening."
+        body={
+          <p>
+            Start with your space and the activity zones in it, from the dining table to the lounge. Design Assist helps you plan heat coverage around each zone, so every
+            seat stays comfortable.
+          </p>
+        }
       >
         <h2 className="mt-10 text-sm font-semibold">How it works</h2>
-        <ol className="mt-3 grid gap-4 sm:grid-cols-3">
+        <ol className="mt-3 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {steps.map(([title, text], index) => (
             <li key={title} className="border-t border-ink pt-3">
               <h3 className="font-medium">
@@ -37,29 +43,25 @@ export default function DesignAssistPage() {
         </ol>
       </PageHero>
 
-      <Section code="S02" name="Configurator placeholder" pad={false}>
+      <Section code="S02" name="Home or commercial, then configurator" pad={false}>
         <div className="pb-16 lg:pb-24">
-          <h2 className="sr-only">Configurator</h2>
-          <StartingChip />
-          <div className="flex min-h-[640px] items-center justify-center border-2 border-dashed border-muted bg-panel p-8 text-center">
-            <p className="h3">Design Assist app embeds here</p>
-          </div>
+          <ProjectTypeChoice />
         </div>
       </Section>
 
       <Section code="S03" name="Assisted planning" tone="panel">
-        <h2 className="h2 mb-8">Prefer to plan it with us?</h2>
+        <h2 className="h2 mb-8">Prefer to have us plan it for you?</h2>
         <ul className="grid gap-6 md:grid-cols-2">
           <li className="flex flex-col items-start border border-line bg-white p-6">
-            <h3 className="h3">Start with a free heating plan.</h3>
-            <p className="mb-6 mt-2 text-muted">Share a few details and our team will design a layout with you.</p>
+            <h3 className="h3">Request a complimentary heating plan.</h3>
+            <p className="mb-6 mt-2 text-muted">Share the dimensions of your space and a few details, and our team will plan the layout for you.</p>
             <ButtonLink href={href.freeHeatingPlan()} className="mt-auto">
-              Get a free heating plan
+              Request a complimentary heating plan
             </ButtonLink>
           </li>
           <li className="flex flex-col items-start border border-line bg-white p-6">
             <h3 className="h3">Planning a commercial space?</h3>
-            <p className="mb-6 mt-2 text-muted">Talk through coverage, day-to-day operation, and the investment.</p>
+            <p className="mb-6 mt-2 text-muted">Talk through heat coverage, day-to-day operation, and the investment.</p>
             <ButtonLink href={href.roiReview()} variant="secondary" className="mt-auto">
               Talk to our commercial team
             </ButtonLink>

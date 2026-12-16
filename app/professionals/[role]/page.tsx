@@ -25,7 +25,7 @@ export default async function RolePage({ params }: Props) {
   if (!role) notFound();
   const expert = href.expert({ audience: "trade", from: role.slug });
   const tool = roleTools[role.slug];
-  const second = role.secondaryCta ?? { label: "Talk to an expert", href: expert };
+  const second = role.secondaryCta ?? { label: "Talk to a heating expert", href: expert };
 
   return (
     <>
@@ -57,7 +57,10 @@ export default async function RolePage({ params }: Props) {
       </Section>
 
       <Section code="S03" name="How we support you" tone="panel">
-        <h2 className="h2 mb-8">How we support you</h2>
+        <div className="mb-8 max-w-2xl">
+          <h2 className="h2">{role.supportTitle}</h2>
+          <p className="mt-3 text-muted">{role.supportIntro}</p>
+        </div>
         <ul className="grid gap-6 md:grid-cols-3">
           {role.support.map((item) => (
             <li key={item.title} className="bg-white p-6">
@@ -110,7 +113,14 @@ export default async function RolePage({ params }: Props) {
         </div>
       </Section>
 
-      <ClosingCTA code="S08" variant="pro" primary={role.cta} secondary={{ label: "Talk to an expert", href: expert }} />
+      <ClosingCTA
+        code="S08"
+        variant="pro"
+        title={role.closing.title}
+        text={role.closing.text}
+        primary={role.closing.primary ?? role.cta}
+        secondary={role.closing.secondary ?? { label: "Talk to our heating experts", href: expert }}
+      />
     </>
   );
 }

@@ -37,7 +37,7 @@ export default async function ApplicationPage({ params }: Props) {
         image={`Image: ${app.name.toLowerCase()} guests enjoying a heated space at dusk`}
         ctas={[
           { label: `Plan your ${app.space}`, href: href.designAssist() },
-          { label: commercial ? "Talk to our commercial team" : "Talk to our team", href: href.expert({ audience, from: app.slug }) },
+          { label: commercial ? "Talk to our commercial team" : "Talk to a heating expert", href: href.expert({ audience, from: app.slug }) },
         ]}
       />
 
@@ -97,7 +97,7 @@ export default async function ApplicationPage({ params }: Props) {
         <ProductCarousel
           eyebrow={`Options for your ${app.slug === "residential" ? "home" : app.space}`}
           title={app.carouselTitle}
-          text="Compare profiles, mounting options, and coverage for each series."
+          text="Compare profiles, mounting options, and heat coverage for each series."
           ids={app.productIds}
         />
       </Section>

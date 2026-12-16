@@ -3,7 +3,7 @@ import Link from "next/link";
 import { ArrowRight, ArrowUpRight } from "lucide-react";
 import { ClosingCTA } from "@/components/ClosingCTA";
 import { DocLinks } from "@/components/DocLinks";
-import { MountingTile } from "@/components/Mounting";
+import { CoastNote, MountingTile } from "@/components/Mounting";
 import { PageHero } from "@/components/PageHero";
 import { ProjectsCarousel } from "@/components/ProjectsCarousel";
 import { SectionHeader } from "@/components/SectionHeader";
@@ -26,7 +26,7 @@ const support = [
 const education = [
   { label: "Continuing Education", href: href.continuingEducation() },
   { label: "AIA course", href: href.aiaCourse() },
-  { label: "Lunch & Learn", href: href.lunchAndLearn() },
+  { label: "In-person and virtual Lunch & Learns", href: href.lunchAndLearn() },
 ];
 
 const programs = ["Preferred Installer", "Preferred Builder", "Preferred Retailer"].map((name) => ({
@@ -115,14 +115,15 @@ export default function ProfessionalsPage() {
       </Section>
 
       <Section code="S05" name="Mounting options" tone="panel">
-        <h2 className="h2 mb-8">Five ways to mount, one more for the coast</h2>
-        <ul className="grid grid-cols-2 gap-3 md:grid-cols-3 lg:grid-cols-6">
+        <h2 className="h2 mb-8">Five ways to mount</h2>
+        <ul className="grid grid-cols-2 gap-3 md:grid-cols-3 lg:grid-cols-5">
           {mountValues.map((value) => (
             <li key={value}>
               <MountingTile value={value} showTrade />
             </li>
           ))}
         </ul>
+        <CoastNote />
       </Section>
 
       <Section code="S06" name="Technical resources">

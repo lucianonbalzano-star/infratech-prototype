@@ -14,7 +14,7 @@ export function ProductCard({ product, headingLevel: Heading = "h3" }: { product
         <ul aria-label="Mounting options" className="mt-3 flex flex-wrap gap-1.5">
           {product.mounts.map((mount) => (
             <li key={mount} className="border border-line px-2 py-0.5 text-[12px] leading-4">
-              {mount === "coastal-marine" ? "Marine UpGrade" : getMounting(mount).trade}
+              {getMounting(mount).trade}
             </li>
           ))}
         </ul>
