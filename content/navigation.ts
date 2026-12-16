@@ -103,19 +103,11 @@ export const megaMenus: MegaMenu[] = [
         ],
       },
       {
-        title: "Technical guidance",
+        title: "Guidance & education",
         links: [
           { label: "Product Performance", href: href.productPerformance() },
           { label: "Submittal Builder", href: href.submittalBuilder() },
-        ],
-      },
-      {
-        title: "Education & partnerships",
-        links: [
-          { label: "Continuing Education", href: href.continuingEducation() },
           { label: "Trade Programs", href: href.tradePrograms() },
-          { label: "AIA course", href: href.aiaCourse() },
-          { label: "Lunch & Learn", href: href.lunchAndLearn() },
         ],
       },
     ],
