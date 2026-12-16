@@ -46,7 +46,7 @@ export default function Page() {
 
       <Section code="S03" name="Other categories" tone="panel">
         <SectionHeader title="Explore the rest of our products." />
-        <ul className="grid gap-6 md:grid-cols-2 lg:grid-cols-4">
+        <ul className="grid gap-6 md:grid-cols-3">
           {productSections
             .filter((s) => s.key !== "accessories")
             .map((other) => (

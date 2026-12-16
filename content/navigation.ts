@@ -28,7 +28,6 @@ export const megaMenus: MegaMenu[] = [
         links: [
           { label: "Heaters", href: href.heaters() },
           { label: "Controls", href: href.controls() },
-          { label: "Mounting options", href: href.mountingOptions() },
           { label: "Accessories", href: href.accessories() },
           { label: "Automotive", href: href.automotive() },
         ],
@@ -96,10 +95,13 @@ export const megaMenus: MegaMenu[] = [
         title: "By role",
         links: [
           { label: "Designers", href: href.role("designers") },
-          { label: "Installers & Electricians", href: href.role("installers-electricians") },
+          { label: "Installers", href: href.role("installers-electricians") },
+          { label: "Electricians", href: href.role("installers-electricians") },
           { label: "Smart Home Integrators", href: href.role("smart-home-integrators") },
           { label: "Builders", href: href.role("builders") },
-          { label: "Dealers & Distributors", href: href.role("dealers-distributors") },
+          { label: "Dealers", href: href.role("dealers-distributors") },
+          { label: "Distributors", href: href.role("dealers-distributors") },
+          { label: "All", href: href.professionals() },
         ],
       },
       {
@@ -124,7 +126,6 @@ export const megaMenus: MegaMenu[] = [
       text: "Access CAD, BIM, Revit, and technical resources for your next project.",
       href: href.library(),
     },
-    footerLink: { label: "Professionals overview", href: href.professionals() },
   },
   {
     key: "resources",
@@ -149,9 +150,9 @@ export const megaMenus: MegaMenu[] = [
         title: "Get support",
         links: [
           { label: "Common questions", href: href.faq() },
-          { label: "Warranty & registration", href: href.register() },
+          { label: "Product registration", href: href.register() },
+          { label: "Support & warranty", href: href.support() },
           { label: "Contact support", href: href.contactSupport() },
-          { label: "Support & Warranty", href: href.support() },
         ],
       },
       {
@@ -176,7 +177,6 @@ export const footer = {
       links: [
         { label: "Heaters", href: href.heaters() },
         { label: "Controls", href: href.controls() },
-        { label: "Mounting options", href: href.mountingOptions() },
         { label: "Accessories", href: href.accessories() },
         { label: "Automotive", href: href.automotive() },
         { label: "Applications", href: href.applications() },
@@ -203,7 +203,7 @@ export const footer = {
         { label: "Videos", href: href.videos() },
         { label: "FAQs", href: href.faq() },
         { label: "Technical support & contact", href: href.contactSupport() },
-        { label: "Warranty & registration", href: href.register() },
+        { label: "Product registration", href: href.register() },
         { label: "Support & warranty", href: href.support() },
       ],
     },

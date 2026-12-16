@@ -109,7 +109,7 @@ export function MountingTile({
     );
   }
   return (
-    <Link href={href.mountingOption(value)} className={classes}>
+    <Link href={href.heaters({ mount: value })} className={classes}>
       {content}
     </Link>
   );

@@ -48,7 +48,7 @@ export function ProductListing({ category }: { category: ProductCategory }) {
 
       <Section code="S05" name="Other categories">
         <SectionHeader title="Explore the rest of our products." />
-        <ul className="grid gap-6 md:grid-cols-2 lg:grid-cols-4">
+        <ul className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
           {others.map((other) => (
             <li key={other.key}>
               <CategoryCard image={other.image} title={other.name} text={other.text} href={other.href} linkLabel={other.linkLabel} />

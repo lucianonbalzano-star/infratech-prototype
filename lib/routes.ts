@@ -235,8 +235,6 @@ export const routes: RouteDef[] = [
   ...family(heaterSlugs, titles.heaters, "/products/heaters", { template: "ProductDetail", group: "Products", section: "products", parent: "/products/heaters" }),
   { path: "/products/controls", title: "Controls", template: "ProductListing", group: "Products", section: "products", parent: "Products" },
   ...family(controlSlugs, titles.controls, "/products/controls", { template: "ProductDetail (controls)", group: "Products", section: "products", parent: "/products/controls" }),
-  { path: "/products/mounting-options", title: "Mounting options", template: "MountingListing", group: "Products", section: "products", parent: "Products" },
-  ...family(mountValues, titles.mounting, "/products/mounting-options", { template: "MiniDetail (mounting)", group: "Products", section: "products", parent: "/products/mounting-options" }),
   { path: "/products/accessories", title: "Accessories", template: "AccessoriesListing", group: "Products", section: "products", parent: "Products" },
   ...family(accessorySlugs, titles.accessories, "/products/accessories", { template: "MiniDetail (accessory)", group: "Products", section: "products", parent: "/products/accessories" }),
   { path: "/products/automotive", title: "Automotive", template: "ProductListing", group: "Products", section: "products", parent: "Products" },
@@ -269,7 +267,7 @@ export const routes: RouteDef[] = [
 
   { path: "/support", title: "Support & Warranty", template: "ContentPage", group: "Resources", section: "resources", parent: "Resources" },
   { path: "/support/faq", title: "Common questions", template: "FAQPage", group: "Resources", section: "resources", parent: "/support" },
-  { path: "/support/register", title: "Warranty & registration", template: "FormPage", group: "Resources", section: "resources", parent: "/support" },
+  { path: "/support/register", title: "Product registration", template: "FormPage", group: "Resources", section: "resources", parent: "/support" },
   { path: "/support/contact", title: "Contact support", template: "FormPage", group: "Resources", section: "resources", parent: "/support" },
 
   { path: "/contact/expert", title: "Talk to a heating expert", template: "FormPage", group: "Global" },
@@ -324,8 +322,6 @@ export const href = {
     withQuery("/products/heaters", q),
   controls: () => "/products/controls",
   automotive: () => "/products/automotive",
-  mountingOptions: () => "/products/mounting-options",
-  mountingOption: (mount: Mount) => `/products/mounting-options/${mount}`,
   accessories: () => "/products/accessories",
   accessory: (slug: AccessorySlug) => `/products/accessories/${slug}`,
   heater: (slug: HeaterSlug) => `/products/heaters/${slug}`,

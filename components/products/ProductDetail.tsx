@@ -362,8 +362,7 @@ export function ProductDetail({ category, slug }: { category: ProductCategory; s
               <>
                 <SectionHeader
                   title="Mounting options and upgrades"
-                  text="Select an option to see how it mounts and which heaters support it."
-                  link={{ label: "All mounting options", href: href.mountingOptions() }}
+                  text="Select an option to see every heater that supports it."
                 />
                 <ul className="grid grid-cols-2 gap-3 md:grid-cols-3 lg:grid-cols-5">
                   {item.mounts.map((mount) => (

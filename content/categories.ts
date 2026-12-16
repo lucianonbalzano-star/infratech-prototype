@@ -54,18 +54,10 @@ export const categories: Record<
 
 export type ProductSection = { key: string; name: string; href: string; text: string; linkLabel: string; image: string };
 
-/** Products menu order agreed with the client: Heaters, Controls, Mounting Options, Accessories, Automotive. */
+/** Products menu order agreed with the client: Heaters, Controls, Accessories, Automotive (mounting options are tiles that filter heaters). */
 export const productSections: ProductSection[] = [
   categories.heaters,
   categories.controls,
-  {
-    key: "mounting",
-    name: "Mounting options",
-    href: href.mountingOptions(),
-    text: "Five ways to mount a heater, from flush in the ceiling to a floor-mounted pole.",
-    linkLabel: "Explore mounting options",
-    image: "Image: heater flush-mounted in a covered patio ceiling",
-  },
   {
     key: "accessories",
     name: "Accessories",

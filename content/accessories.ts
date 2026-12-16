@@ -47,7 +47,7 @@ export const accessories: Accessory[] = [
       ["Finish", "Matched to the heater"],
     ],
     heaters: ["sl-series", "c-cd-series", "w-wd-series", "motif-collection"],
-    related: { label: "Compare mounting options", href: href.mountingOptions() },
+    related: { label: "Browse heaters by mount", href: href.heaters() },
   },
   {
     slug: "marine-upgrade",

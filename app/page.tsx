@@ -33,7 +33,7 @@ export default function HomePage() {
       <Section code="S02" name="Product categories">
         <SectionHeader title="Find the right heating system for you." />
         <ul className="grid gap-10 md:grid-cols-3 md:gap-6">
-          {productSections.filter((s) => s.key !== "automotive" && s.key !== "mounting").map((category) => (
+          {productSections.filter((s) => s.key !== "automotive").map((category) => (
             <li key={category.key}>
               <CategoryCard
                 image={category.image}
