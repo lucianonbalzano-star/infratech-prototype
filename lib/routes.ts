@@ -253,9 +253,6 @@ export const routes: RouteDef[] = [
   { path: "/professionals", title: "Professionals", template: "ProfessionalsHub", group: "Professionals", section: "professionals" },
   ...family(roleSlugs, titles.roles, "/professionals", { template: "RolePage", group: "Professionals", section: "professionals", parent: "/professionals" }),
   { path: "/professionals/product-performance", title: "Product Performance", template: "ContentPage", group: "Professionals", section: "professionals", parent: "/professionals" },
-  { path: "/professionals/continuing-education", title: "Continuing Education", template: "ContentPage", group: "Professionals", section: "professionals", parent: "/professionals" },
-  { path: "/professionals/aia-course", title: "AIA course", template: "ContentPage", group: "Professionals", section: "professionals", parent: "/professionals" },
-  { path: "/professionals/lunch-and-learn", title: "Lunch & Learn", template: "ContentPage + form", group: "Professionals", section: "professionals", parent: "/professionals" },
   { path: "/professionals/trade-programs", title: "Trade Programs", template: "ContentPage + form", group: "Professionals", section: "professionals", parent: "/professionals" },
   { path: "/professionals/submittal-builder", title: "Submittal Builder", template: "SubmittalBuilder", group: "Professionals", section: "professionals", parent: "/professionals" },
 
@@ -338,9 +335,9 @@ export const href = {
   professionals: () => "/professionals",
   role: (slug: RoleSlug) => `/professionals/${slug}`,
   productPerformance: () => "/professionals/product-performance",
-  continuingEducation: () => "/professionals/continuing-education",
-  aiaCourse: () => "/professionals/aia-course",
-  lunchAndLearn: () => "/professionals/lunch-and-learn",
+  continuingEducation: () => "/professionals/trade-programs#continuing-education",
+  aiaCourse: () => "/professionals/trade-programs#aia-course",
+  lunchAndLearn: () => "/professionals/trade-programs#lunch-and-learn",
   tradePrograms: () => "/professionals/trade-programs",
   submittalBuilder: (q: { series?: string } = {}) => withQuery("/professionals/submittal-builder", q),
   library: (q: { product?: string; type?: DocTypeParam; audience?: RoleSlug; q?: string } = {}) =>

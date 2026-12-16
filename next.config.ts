@@ -4,7 +4,12 @@ const nextConfig: NextConfig = {
   devIndicators: false,
   async redirects() {
     // The role was renamed from "Architects & Designers" to "Designers".
-    return [{ source: "/professionals/architects-designers", destination: "/professionals/designers", permanent: true }];
+    return [
+      { source: "/professionals/architects-designers", destination: "/professionals/designers", permanent: true },
+      { source: "/professionals/continuing-education", destination: "/professionals/trade-programs#continuing-education", permanent: true },
+      { source: "/professionals/aia-course", destination: "/professionals/trade-programs#aia-course", permanent: true },
+      { source: "/professionals/lunch-and-learn", destination: "/professionals/trade-programs#lunch-and-learn", permanent: true },
+    ];
   },
 };
 
