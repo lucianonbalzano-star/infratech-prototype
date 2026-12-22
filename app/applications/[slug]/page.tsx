@@ -95,7 +95,7 @@ export default async function ApplicationPage({ params }: Props) {
 
       <Section code="S05" name="Product carousel">
         <ProductCarousel
-          eyebrow={`Options for your ${app.slug === "residential" ? "home" : app.space}`}
+          eyebrow={`Options for your ${app.slug === "patios" ? "home" : app.space}`}
           title={app.carouselTitle}
           text="Compare profiles, mounting options, and heat coverage for each series."
           ids={app.productIds}

@@ -56,7 +56,7 @@ export default function ComponentsPage() {
         </ul>
       </Section>
       <Section code="C03" name="AudienceCards">
-        <AudienceCards cards={[{ title: "A space at home", text: "Sample.", href: href.application("residential") }]} />
+        <AudienceCards cards={[{ title: "A space at home", text: "Sample.", href: href.application("patios") }]} />
       </Section>
       <Section code="C04" name="ProductCard, ProjectCard">
         <div className="grid gap-6 md:grid-cols-3">

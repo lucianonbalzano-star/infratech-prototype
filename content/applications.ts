@@ -1,6 +1,6 @@
 import type { ApplicationSlug, HeaterSlug, AutomotiveSlug } from "@/lib/routes";
 
-export type ApplicationGroup = "at-home" | "commercial" | "workspaces";
+export type ApplicationGroup = "at-home" | "commercial" | "explore";
 
 export type Application = {
   slug: ApplicationSlug;
@@ -29,8 +29,8 @@ export type Application = {
 
 export const applications: Application[] = [
   {
-    slug: "residential",
-    name: "Residential",
+    slug: "patios",
+    name: "Patios",
     group: "at-home",
     variant: "home",
     eyebrow: "For homeowners",
@@ -54,6 +54,72 @@ export const applications: Application[] = [
     promoText: "Sketch your layout and plan heat coverage around your activity zones.",
     projectsTitle: "Warmth in every setting.",
     productIds: ["sl-series", "c-cd-series", "w-wd-series", "motif-collection"],
+  },
+  {
+    slug: "porches",
+    name: "Porches",
+    group: "at-home",
+    variant: "home",
+    eyebrow: "For homeowners",
+    title: "Your porch, warm from the first chair.",
+    cardText: "Covered front and back porches.",
+    body: "Infrared heaters tuck into porch ceilings and beams, so the rocking chairs stay comfortable on cool evenings.",
+    space: "porch",
+    feelsAt: "on a porch",
+    feelBody: [
+      "Infrared heat warms the people and surfaces in its path rather than the air, so a covered porch feels warm within moments.",
+      "Ceiling height, distance and wind all shape comfort, and our team can plan placement around each seat.",
+    ],
+    scenarios: [
+      { title: "A front porch with rocking chairs", text: "Heaters placed over the seating so every chair gets warmth." },
+      { title: "A screened back porch", text: "Heat zones aimed at the dining and lounge areas." },
+    ],
+    carouselTitle: "Find a profile that fits your porch.",
+    productIds: ["sl-series", "c-cd-series", "motif-collection", "w-wd-series"],
+  },
+  {
+    slug: "season-rooms",
+    name: "Season rooms",
+    group: "at-home",
+    variant: "home",
+    eyebrow: "For homeowners",
+    title: "A room you can use all year.",
+    cardText: "Sunrooms and three-season rooms.",
+    body: "Extend the season in a sunroom or three-season room with infrared heat that warms the seats, not the glass.",
+    space: "season room",
+    feelsAt: "in a season room",
+    feelBody: [
+      "Glass rooms lose heat quickly, so infrared heat aimed at the seats keeps people comfortable without overheating the room.",
+      "Placement, glazing and airflow all matter, and our team can plan the layout with you.",
+    ],
+    scenarios: [
+      { title: "A sunroom used in winter", text: "Heaters aimed at the seating zones for comfort on cold days." },
+      { title: "A three-season room", text: "Heat that carries the room into the cooler months." },
+    ],
+    carouselTitle: "Find a profile that fits your season room.",
+    productIds: ["sl-series", "w-wd-series", "motif-collection", "c-cd-series"],
+  },
+  {
+    slug: "industrial",
+    name: "Industrial",
+    group: "explore",
+    variant: "commercial",
+    eyebrow: "Industrial curing",
+    title: "Curing solutions for industrial finishing lines.",
+    cardText: "Infrared curing for coatings, adhesives and composites.",
+    body: "Infrared curing for nearly any coating or composite, from large furniture lines to small paint jobs in spray booths.",
+    space: "finishing line",
+    feelsAt: "on a finishing line",
+    feelBody: [
+      "Infratech makes UL 508 listed controls with more than 25 years of control design and production, plus infrared fixtures and heat panels.",
+      "We build integrated control systems for whole finishing lines, including conveyor drives, spray booth starters, exhaust fan control and safety interlocks.",
+    ],
+    scenarios: [
+      { title: "Liquid coating and adhesive drying", text: "Medium wave quartz fixtures that cure from the inside out and speed drying." },
+      { title: "Powder curing and pre-gel", text: "High-intensity medium wave panels for fast heat transfer." },
+    ],
+    carouselTitle: "Find a product for your line.",
+    productIds: ["mobile-curing-stand", "shop-bay-heater", "detail-bay-panel"],
   },
   {
     slug: "pergolas",
@@ -173,7 +239,7 @@ export const applications: Application[] = [
   {
     slug: "automotive",
     name: "Automotive",
-    group: "workspaces",
+    group: "explore",
     variant: "home",
     eyebrow: "For shops & garages",
     title: "Steady heat for the work bay.",

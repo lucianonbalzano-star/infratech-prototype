@@ -15,12 +15,30 @@ const commercial = (venue: string): Faq[] => [
 ];
 
 export const applicationFaqs: Record<ApplicationSlug, Faq[]> = {
-  residential: [
+  patios: [
     howMany,
     electrician,
     q("How much will a system cost?", "Cost depends on heater count, mounting, controls and electrical work. We can outline the equipment after a heating plan."),
     q("Where do I buy Infratech?", "Infratech is sold through dealers and distributors. Talk to a heating expert and we will point you to one near you."),
     q("Does it work on a windy patio?", "Wind affects comfort. Placement, mounting height and screens can help, and we account for exposure in a plan."),
+  ],
+  porches: [
+    howMany,
+    electrician,
+    q("How much will a system cost?", "Cost depends on heater count, mounting, controls and electrical work. We can outline the equipment after a heating plan."),
+    q("Where do I buy Infratech?", "Infratech is sold through dealers and distributors. Talk to a heating expert and we will point you to one near you."),
+    q("Does it work on a windy patio?", "Wind affects comfort. Placement, mounting height and screens can help, and we account for exposure in a plan."),
+  ],
+  "season-rooms": [
+    howMany,
+    electrician,
+    q("How much will a system cost?", "Cost depends on heater count, mounting, controls and electrical work. We can outline the equipment after a heating plan."),
+    q("Where do I buy Infratech?", "Infratech is sold through dealers and distributors. Talk to a heating expert and we will point you to one near you."),
+    q("Does it work on a windy patio?", "Wind affects comfort. Placement, mounting height and screens can help, and we account for exposure in a plan."),
+  ],
+  industrial: [
+    q("Can Infratech design a whole finishing line?", "Yes. We build integrated control systems for whole finishing or process lines and work one-on-one with your team."),
+    q("Do you offer custom controls?", "Yes. Standard and custom designs are available, from simple contactor panels to large SCR controls."),
   ],
   pergolas: [
     howMany,

@@ -190,7 +190,7 @@ export function ProductDetail({ category, slug }: { category: ProductCategory; s
         examplesTitle: "See warmth in every setting.",
         examplesText: "Explore outdoor kitchens, patios, and gathering spaces with integrated heating.",
         examplesLinks: [
-          { label: "Residential spaces", href: href.application("residential") },
+          { label: "Residential spaces", href: href.application("patios") },
           { label: "Commercial spaces", href: href.applications("commercial") },
         ],
       };

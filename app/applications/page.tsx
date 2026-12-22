@@ -36,7 +36,7 @@ export default function ApplicationsPage() {
         variant="simple"
         breadcrumbPath="/applications"
         title="Heat for every space people gather."
-        body={<p>Electric infrared heaters and controls for homes, commercial spaces, and workspaces, indoors and out. Start with the space you want people to enjoy.</p>}
+        body={<p>Electric infrared heaters and controls for homes, commercial spaces, and industrial lines, indoors and out. Start with the space you want people to enjoy.</p>}
       />
       <Section code="S02" name="At home" id="at-home" tone="panel">
         <h2 className="h2 mb-8">At home</h2>
@@ -52,9 +52,9 @@ export default function ApplicationsPage() {
           </ButtonLink>
         </div>
       </Section>
-      <Section code="S04" name="Workspaces" id="workspaces" tone="panel">
+      <Section code="S04" name="Explore" id="explore" tone="panel">
         <h2 className="h2 mb-8">Workspaces</h2>
-        <Group group="workspaces" />
+        <Group group="explore" />
       </Section>
       <Section code="S05" name="Inspiration teaser">
         <SectionHeader title="Places people want to stay." link={{ label: "Explore all projects", href: href.projects() }} />

@@ -43,8 +43,10 @@ export const megaMenus: MegaMenu[] = [
         title: "At home",
         titleHref: href.applications("at-home"),
         links: [
-          { label: "Residential", href: href.application("residential") },
+          { label: "Patios", href: href.application("patios") },
+          { label: "Porches", href: href.application("porches") },
           { label: "Pergolas", href: href.application("pergolas") },
+          { label: "Season Rooms", href: href.application("season-rooms") },
         ],
       },
       {
@@ -58,9 +60,12 @@ export const megaMenus: MegaMenu[] = [
         ],
       },
       {
-        title: "Workspaces",
-        titleHref: href.applications("workspaces"),
-        links: [{ label: "Automotive", href: href.application("automotive") }],
+        title: "Explore",
+        titleHref: href.applications("explore"),
+        links: [
+          { label: "Industrial", href: href.application("industrial") },
+          { label: "Automotive", href: href.application("automotive") },
+        ],
       },
     ],
     card: {
@@ -83,6 +88,7 @@ export const megaMenus: MegaMenu[] = [
         links: [
           { label: "Complimentary heating plan", href: href.freeHeatingPlan(), helper: "Have our team plan it for you" },
           { label: "Commercial ROI Review", href: href.roiReview(), helper: "Review the investment for a commercial space" },
+          { label: "Submittal Builder", href: href.submittalBuilder(), helper: "Put together a submittal package for your project" },
         ],
       },
     ],
@@ -95,9 +101,9 @@ export const megaMenus: MegaMenu[] = [
         title: "By role",
         links: [
           { label: "Designers", href: href.role("designers") },
-          { label: "Installers & Electricians", href: href.role("installers-electricians") },
-          { label: "Smart Home Integrators", href: href.role("smart-home-integrators") },
+          { label: "Installers", href: href.role("installers-electricians") },
           { label: "Builders", href: href.role("builders") },
+          { label: "Smart Home Integrators", href: href.role("smart-home-integrators") },
           { label: "Dealers & Distributors", href: href.role("dealers-distributors") },
           { label: "All", href: href.professionals() },
         ],
@@ -106,7 +112,6 @@ export const megaMenus: MegaMenu[] = [
         title: "Guidance & education",
         links: [
           { label: "Product Performance", href: href.productPerformance() },
-          { label: "Submittal Builder", href: href.submittalBuilder() },
           { label: "Trade Programs", href: href.tradePrograms() },
         ],
       },

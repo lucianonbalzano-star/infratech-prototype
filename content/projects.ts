@@ -25,13 +25,13 @@ const project = (
 });
 
 export const projects: Project[] = [
-  project("courtyard-dining-room", "residential", ["sl-series", "w-wd-series", "home-management-systems"],
+  project("courtyard-dining-room", "patios", ["sl-series", "w-wd-series", "home-management-systems"],
     "Sample location, California", "Placeholder design studio",
     "A concept layout for a courtyard dining room.",
     "A walled courtyard where a covered dining table sits steps from the kitchen.",
     "A way to keep dinner outside after the evening cooled.",
     "Slim heaters along the beam and a recessed heater overhead, each on its own zone for easy control."),
-  project("garden-reading-terrace", "residential", ["sl-series", "motif-collection", "solid-state-control-packages"],
+  project("garden-reading-terrace", "patios", ["sl-series", "motif-collection", "solid-state-control-packages"],
     "Sample location, Oregon", "Placeholder landscape architect",
     "A concept layout for a quiet reading terrace.",
     "A small terrace facing the garden, with two lounge chairs.",
@@ -80,7 +80,7 @@ export const projects: Project[] = [
     "A two bay shop with doors that open often.",
     "Comfort at the vehicle without heating the whole building.",
     "Overhead and wall mounted infrared by bay, plus a rolling stand for repairs."),
-  project("hillside-dining-terrace", "residential", ["w-wd-series", "home-management-systems"],
+  project("hillside-dining-terrace", "patios", ["w-wd-series", "home-management-systems"],
     "Sample location, Arizona", "Placeholder residential architect",
     "A concept home terrace with heating recessed into the ceiling.",
     "A covered terrace on a hillside home, with a long dining table facing the view.",

@@ -64,7 +64,7 @@ export const roles: Role[] = [
   },
   {
     slug: "installers-electricians",
-    name: "Installers & Electricians",
+    name: "Installers",
     cardText: "Model documents, wiring, and technical support.",
     title: "Every heater’s documents, ready on site.",
     body: "Find the exact installation guide and wiring reference for the heater in front of you, then reach our technical team if something doesn't match.",

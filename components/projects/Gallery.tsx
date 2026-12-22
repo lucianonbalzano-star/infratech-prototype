@@ -14,8 +14,11 @@ const PAGE = 9;
 const allowed = { application: applicationSlugs, product: products.map((p) => p.slug) };
 
 const chipLabels: Record<ApplicationSlug, string> = {
-  residential: "Residential",
+  patios: "Patios",
+  porches: "Porches",
   pergolas: "Pergolas",
+  "season-rooms": "Season rooms",
+  industrial: "Industrial",
   hotels: "Hotels",
   restaurants: "Restaurants",
   "stadiums-venues": "Stadiums & venues",

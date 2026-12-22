@@ -32,12 +32,15 @@ export const automotiveSlugs = ["mobile-curing-stand", "shop-bay-heater", "detai
 export type AutomotiveSlug = (typeof automotiveSlugs)[number];
 
 export const applicationSlugs = [
-  "residential",
+  "patios",
+  "porches",
   "pergolas",
+  "season-rooms",
   "hotels",
   "restaurants",
   "stadiums-venues",
   "country-clubs",
+  "industrial",
   "automotive",
 ] as const;
 export type ApplicationSlug = (typeof applicationSlugs)[number];
@@ -175,12 +178,15 @@ const titles = {
     "detail-bay-panel": "Detail Bay Panel",
   } satisfies Record<AutomotiveSlug, string>,
   applications: {
-    residential: "Residential",
+    patios: "Patios",
+    porches: "Porches",
     pergolas: "Pergolas",
+    "season-rooms": "Season rooms",
     hotels: "Hotels",
     restaurants: "Restaurants",
     "stadiums-venues": "Stadium & venues",
     "country-clubs": "Country clubs",
+    industrial: "Industrial",
     automotive: "Automotive",
   } satisfies Record<ApplicationSlug, string>,
   projects: {
@@ -197,7 +203,7 @@ const titles = {
   } satisfies Record<ProjectSlug, string>,
   roles: {
     designers: "Designers",
-    "installers-electricians": "Installers & Electricians",
+    "installers-electricians": "Installers",
     "smart-home-integrators": "Smart Home Integrators",
     builders: "Builders",
     "dealers-distributors": "Dealers & Distributors",
@@ -240,7 +246,7 @@ export const routes: RouteDef[] = [
   { path: "/products/automotive", title: "Automotive", template: "ProductListing", group: "Products", section: "products", parent: "Products" },
   ...family(automotiveSlugs, titles.automotive, "/products/automotive", { template: "ProductDetail (automotive)", group: "Products", section: "products", parent: "/products/automotive" }),
 
-  { path: "/applications", title: "Applications", template: "ApplicationsHub", group: "Applications", section: "applications", anchors: ["at-home", "commercial", "workspaces"] },
+  { path: "/applications", title: "Applications", template: "ApplicationsHub", group: "Applications", section: "applications", anchors: ["at-home", "commercial", "explore"] },
   ...family(applicationSlugs, titles.applications, "/applications", { template: "ApplicationLanding", group: "Applications", section: "applications", parent: "/applications" }),
 
   { path: "/projects", title: "Project gallery", template: "ProjectGallery", group: "Applications", section: "resources", parent: "Resources" },
@@ -324,7 +330,7 @@ export const href = {
   heater: (slug: HeaterSlug) => `/products/heaters/${slug}`,
   control: (slug: ControlSlug) => `/products/controls/${slug}`,
   automotiveProduct: (slug: AutomotiveSlug) => `/products/automotive/${slug}`,
-  applications: (anchor?: "at-home" | "commercial" | "workspaces") =>
+  applications: (anchor?: "at-home" | "commercial" | "explore") =>
     withQuery("/applications", {}, anchor),
   application: (slug: ApplicationSlug) => `/applications/${slug}`,
   projects: (q: { application?: ApplicationSlug; product?: string } = {}) => withQuery("/projects", q),
