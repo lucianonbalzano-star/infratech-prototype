@@ -268,7 +268,8 @@ export const routes: RouteDef[] = [
   ...family(authorSlugs, titles.authors, "/resources/stories/authors", { template: "AuthorPage", group: "Resources", section: "resources", parent: "/resources/stories" }),
   { path: "/resources/videos", title: "Videos", template: "VideosPage", group: "Resources", section: "resources", parent: "Resources" },
 
-  { path: "/support", title: "Support & Warranty", template: "ContentPage", group: "Resources", section: "resources", parent: "Resources" },
+  { path: "/support", title: "Technical support", template: "ContentPage", group: "Resources", section: "resources", parent: "Resources" },
+  { path: "/support/warranty", title: "Warranty", template: "ContentPage", group: "Resources", section: "resources", parent: "/support" },
   { path: "/support/faq", title: "Common questions", template: "FAQPage", group: "Resources", section: "resources", parent: "/support" },
   { path: "/support/register", title: "Product registration", template: "FormPage", group: "Resources", section: "resources", parent: "/support" },
   { path: "/support/contact", title: "Contact support", template: "FormPage", group: "Resources", section: "resources", parent: "/support" },
@@ -354,6 +355,7 @@ export const href = {
   videos: (q: { audience?: "pro" | "homeowner" } = {}) => withQuery("/resources/videos", q),
   support: () => "/support",
   faq: () => "/support/faq",
+  warranty: () => "/support/warranty",
   register: () => "/support/register",
   contactSupport: (q: { product?: string; doc?: string } = {}) => withQuery("/support/contact", q),
   expert: (q: { product?: string; audience?: ContactAudience; from?: string } = {}) =>

@@ -145,9 +145,8 @@ export const megaMenus: MegaMenu[] = [
         title: "Get support",
         links: [
           { label: "Common questions", href: href.faq() },
-          { label: "Product registration", href: href.register() },
-          { label: "Support & warranty", href: href.support() },
-          { label: "Contact support", href: href.contactSupport() },
+          { label: "Technical support", href: href.support() },
+          { label: "Warranty", href: href.warranty() },
         ],
       },
       {
@@ -199,7 +198,7 @@ export const footer = {
         { label: "FAQs", href: href.faq() },
         { label: "Technical support & contact", href: href.contactSupport() },
         { label: "Product registration", href: href.register() },
-        { label: "Support & warranty", href: href.support() },
+        { label: "Technical support", href: href.support() },
       ],
     },
   ] satisfies NavColumn[],

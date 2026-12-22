@@ -1,15 +1,16 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ContentPage } from "@/components/ContentPage";
-import { ButtonLink, IllustrativeTag } from "@/components/ui";
+import { SupportForm } from "@/components/forms/Forms";
+import { ButtonLink } from "@/components/ui";
 import { href } from "@/lib/routes";
 
-export const metadata: Metadata = { title: "Support & Warranty" };
+export const metadata: Metadata = { title: "Technical support" };
 
 const channels = [
   { label: "Common questions", text: "Quick answers by topic.", href: href.faq() },
-  { label: "Contact support", text: "Technical help for your model.", href: href.contactSupport() },
-  { label: "Technical Library", text: "Guides, diagrams, and warranty documents.", href: href.library() },
+  { label: "Warranty", text: "Coverage, terms and claims.", href: href.warranty() },
+  { label: "Technical Library", text: "Guides, diagrams, and technical documents.", href: href.library() },
 ];
 
 export default function Page() {
@@ -17,26 +18,10 @@ export default function Page() {
     <ContentPage
       path="/support"
       title="The team that built your heater, here to help."
-      intro="Warranty information, repairs, replacement parts, and the people who can help."
+      intro="Technical help, repairs, replacement parts, and the people who can answer your questions."
       ctas={[{ label: "Register your heater", href: href.register() }]}
       closing="support"
       sections={[
-        {
-          title: "Warranty coverage",
-          text: [
-            "Heaters carry a limited warranty against defects in materials and workmanship. You'll find the full terms, exclusions, and claim process in the warranty document.",
-          ],
-          children: (
-            <>
-              <p className="h3">
-                3-year warranty <IllustrativeTag />
-              </p>
-              <ButtonLink href={href.library({ type: "warranty" })} variant="secondary">
-                Read the warranty document
-              </ButtonLink>
-            </>
-          ),
-        },
         {
           title: "Repairs and replacement parts",
           text: [
@@ -56,6 +41,15 @@ export default function Page() {
                 </li>
               ))}
             </ul>
+          ),
+        },
+        {
+          title: "Contact support",
+          text: ["Technical help for installation, wiring and controls. We reply within 1 business day."],
+          children: (
+            <div className="bg-white">
+              <SupportForm />
+            </div>
           ),
         },
         {
