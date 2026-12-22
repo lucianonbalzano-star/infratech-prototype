@@ -41,6 +41,7 @@ export const megaMenus: MegaMenu[] = [
     columns: [
       {
         title: "At home",
+        titleHref: href.applications("at-home"),
         links: [
           { label: "Patios", href: href.application("patios") },
           { label: "Porches", href: href.application("porches") },
@@ -50,6 +51,7 @@ export const megaMenus: MegaMenu[] = [
       },
       {
         title: "Commercial spaces",
+        titleHref: href.applications("commercial"),
         links: [
           { label: "Hotels", href: href.application("hotels") },
           { label: "Restaurants", href: href.application("restaurants") },
@@ -59,6 +61,7 @@ export const megaMenus: MegaMenu[] = [
       },
       {
         title: "Explore",
+        titleHref: href.applications("explore"),
         links: [
           { label: "Industrial", href: href.application("industrial") },
           { label: "Automotive", href: href.application("automotive") },
