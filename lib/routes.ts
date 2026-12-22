@@ -336,7 +336,7 @@ export const href = {
   role: (slug: RoleSlug) => `/professionals/${slug}`,
   productPerformance: () => "/professionals/product-performance",
   continuingEducation: () => "/professionals/trade-programs#continuing-education",
-  aiaCourse: () => "/professionals/trade-programs#aia-course",
+  aiaCourse: () => "/professionals/trade-programs#continuing-education",
   lunchAndLearn: () => "/professionals/trade-programs#lunch-and-learn",
   tradePrograms: () => "/professionals/trade-programs",
   submittalBuilder: (q: { series?: string } = {}) => withQuery("/professionals/submittal-builder", q),

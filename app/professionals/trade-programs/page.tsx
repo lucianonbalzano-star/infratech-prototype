@@ -101,26 +101,6 @@ export default function Page() {
           ),
         },
         {
-          id: "aia-course",
-          title: "AIA course",
-          text: [
-            "For architects and designers: how infrared heat works, comfort factors, mounting options, controls and coordination with electrical design.",
-          ],
-          children: (
-            <div className="space-y-4">
-              <ul className="list-disc space-y-2 pl-5">
-                <li>Explain how infrared heating differs from heating the air.</li>
-                <li>Select a mounting option for a given structure and exposure.</li>
-                <li>Coordinate loads, zones and controls with the project team.</li>
-                <li>Document heating clearly in drawings and specifications.</li>
-              </ul>
-              <p>
-                60 minutes, in person or online, 1 AIA LU/HSW. <IllustrativeTag />
-              </p>
-            </div>
-          ),
-        },
-        {
           id: "lunch-and-learn",
           title: "Lunch & Learn",
           text: [
