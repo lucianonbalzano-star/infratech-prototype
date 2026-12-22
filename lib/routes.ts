@@ -31,6 +31,10 @@ export type AccessorySlug = (typeof accessorySlugs)[number];
 export const automotiveSlugs = ["mobile-curing-stand", "shop-bay-heater", "detail-bay-panel"] as const;
 export type AutomotiveSlug = (typeof automotiveSlugs)[number];
 
+/** Gallery filter categories. Industrial includes Automotive. */
+export const projectCategoryValues = ["residential", "commercial", "industrial"] as const;
+export type ProjectCategory = (typeof projectCategoryValues)[number];
+
 export const applicationSlugs = [
   "patios",
   "porches",

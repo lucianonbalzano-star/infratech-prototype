@@ -6,37 +6,30 @@ import { ProjectCard } from "@/components/ProjectCard";
 import { Chip, Section, buttonClass } from "@/components/ui";
 import { getProduct, products } from "@/content/products";
 import { selectProjects } from "@/content/projects";
-import { applicationSlugs, routeTitles, type ApplicationSlug } from "@/lib/routes";
+import { projectCategoryValues, type ProjectCategory } from "@/lib/routes";
 import { useUrlState, type UrlValues } from "@/lib/useUrlState";
 
 const PAGE = 9;
 
-const allowed = { application: applicationSlugs, product: products.map((p) => p.slug) };
+const allowed = { category: [...projectCategoryValues], product: products.map((p) => p.slug) };
 
-const chipLabels: Record<ApplicationSlug, string> = {
-  patios: "Patios",
-  porches: "Porches",
-  pergolas: "Pergolas",
-  "season-rooms": "Season rooms",
+const categoryLabels: Record<ProjectCategory, string> = {
+  residential: "Residential",
+  commercial: "Commercial",
   industrial: "Industrial",
-  hotels: "Hotels",
-  restaurants: "Restaurants",
-  "stadiums-venues": "Stadiums & venues",
-  "country-clubs": "Country clubs",
-  automotive: "Automotive",
 };
 
 function View({ values, onChange }: { values: UrlValues; onChange: (next: UrlValues) => void }) {
-  const application = values.application?.[0] as ApplicationSlug | undefined;
+  const category = values.category?.[0] as ProjectCategory | undefined;
   const product = values.product?.[0];
-  const results = selectProjects({ application, product });
+  const results = selectProjects({ category, product });
   const [limit, setLimit] = useState(PAGE);
   const set = (key: string, value?: string) => {
     setLimit(PAGE);
     onChange({ ...values, [key]: value ? [value] : [] });
   };
   const active = [
-    application && { key: "application", label: routeTitles.applications[application] },
+    category && { key: "category", label: categoryLabels[category] },
     product && { key: "product", label: getProduct(product)!.name },
   ].filter((item): item is { key: string; label: string } => Boolean(item));
 
@@ -46,14 +39,14 @@ function View({ values, onChange }: { values: UrlValues; onChange: (next: UrlVal
         <div className="flex flex-col gap-5 py-6">
           {/* Fieldsets default to min-content width, which would push the page sideways. */}
           <fieldset className="min-w-0">
-            <legend className="mb-2 text-sm font-semibold">Application</legend>
+            <legend className="mb-2 text-sm font-semibold">Category</legend>
             <div className="no-scrollbar -m-1 flex gap-2 overflow-x-auto p-1 md:flex-wrap">
-              <Chip pressed={!application} onClick={() => set("application")}>
+              <Chip pressed={!category} onClick={() => set("category")}>
                 All
               </Chip>
-              {applicationSlugs.map((slug) => (
-                <Chip key={slug} pressed={application === slug} onClick={() => set("application", slug)}>
-                  {chipLabels[slug]}
+              {projectCategoryValues.map((value) => (
+                <Chip key={value} pressed={category === value} onClick={() => set("category", value)}>
+                  {categoryLabels[value]}
                 </Chip>
               ))}
             </div>

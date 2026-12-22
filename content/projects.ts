@@ -1,5 +1,5 @@
 /** Placeholder projects. Real project names need written approval before launch. */
-import type { ApplicationSlug, ProjectSlug } from "@/lib/routes";
+import type { ApplicationSlug, ProjectCategory, ProjectSlug } from "@/lib/routes";
 import { routeTitles } from "@/lib/routes";
 import type { Project } from "@/lib/types";
 
@@ -90,8 +90,22 @@ export const projects: Project[] = [
 
 export const getProject = (slug: string) => projects.find((p) => p.slug === slug);
 
-export function selectProjects({ application, product }: { application?: ApplicationSlug; product?: string } = {}) {
+export const projectCategories: Record<ProjectCategory, ApplicationSlug[]> = {
+  residential: ["patios", "porches", "pergolas", "season-rooms"],
+  commercial: ["hotels", "restaurants", "stadiums-venues", "country-clubs"],
+  industrial: ["industrial", "automotive"],
+};
+
+export function selectProjects({
+  application,
+  category,
+  product,
+}: { application?: ApplicationSlug; category?: ProjectCategory; product?: string } = {}) {
+  const inCategory = category ? projectCategories[category] : undefined;
   return projects.filter(
-    (p) => (!application || p.application === application) && (!product || p.products.includes(product)),
+    (p) =>
+      (!application || p.application === application) &&
+      (!inCategory || inCategory.includes(p.application)) &&
+      (!product || p.products.includes(product)),
   );
 }
