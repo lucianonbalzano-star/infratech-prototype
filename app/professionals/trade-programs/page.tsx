@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import { ContentPage } from "@/components/ContentPage";
-import { LunchAndLearnForm, TradeProgramForm } from "@/components/professionals/InquiryForms";
-import { ButtonLink } from "@/components/ui";
+import { TradeProgramForm } from "@/components/professionals/InquiryForms";
 import { programs } from "@/content/professionals";
 import { href } from "@/lib/routes";
 
@@ -90,16 +89,6 @@ export default function Page() {
           text: [
             "Bring Infratech to your studio for an hour. We'll walk your team through the essentials of infrared heating, mounting, and controls, then spend the rest of the session on the projects you're working on now. Lunch is on us for in-person sessions, and virtual sessions are available too.",
           ],
-          children: (
-            <div className="space-y-6">
-              <ButtonLink href={href.lunchAndLearn()} variant="secondary">
-                Request a Lunch &amp; Learn
-              </ButtonLink>
-              <div className="bg-white">
-                <LunchAndLearnForm />
-              </div>
-            </div>
-          ),
         },
         {
           id: "how-it-works",
