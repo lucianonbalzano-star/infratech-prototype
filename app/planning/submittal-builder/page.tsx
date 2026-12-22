@@ -7,7 +7,7 @@ export const metadata: Metadata = { title: "Submittal Builder" };
 export default function Page() {
   return (
     <FormPage
-      path="/professionals/submittal-builder"
+      path="/planning/submittal-builder"
       title="Submittal Builder"
       intro="Put together a submittal package for your project: choose the heaters and controls, pick the documents, and download one package for the owner and contractor."
       gets={[

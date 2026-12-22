@@ -264,7 +264,7 @@ export const routes: RouteDef[] = [
   ...family(roleSlugs, titles.roles, "/professionals", { template: "RolePage", group: "Professionals", section: "professionals", parent: "/professionals" }),
   { path: "/professionals/product-performance", title: "Product Performance", template: "ContentPage", group: "Professionals", section: "professionals", parent: "/professionals" },
   { path: "/professionals/trade-programs", title: "Trade Programs", template: "ContentPage + form", group: "Professionals", section: "professionals", parent: "/professionals" },
-  { path: "/professionals/submittal-builder", title: "Submittal Builder", template: "SubmittalBuilder", group: "Professionals", section: "professionals", parent: "/professionals" },
+  { path: "/planning/submittal-builder", title: "Submittal Builder", template: "SubmittalBuilder", group: "Planning", section: "planning", parent: "Planning" },
 
   { path: "/resources/technical-library", title: "Technical Library", template: "TechnicalLibrary", group: "Resources", section: "resources", parent: "Resources" },
   { path: "/resources/stories", title: "Content Hub", template: "StoriesListing", group: "Resources", section: "resources", parent: "Resources" },
@@ -350,7 +350,7 @@ export const href = {
   aiaCourse: () => "/professionals/trade-programs#programs",
   lunchAndLearn: () => "/professionals/trade-programs#lunch-and-learn",
   tradePrograms: () => "/professionals/trade-programs",
-  submittalBuilder: (q: { series?: string } = {}) => withQuery("/professionals/submittal-builder", q),
+  submittalBuilder: (q: { series?: string } = {}) => withQuery("/planning/submittal-builder", q),
   library: (q: { product?: string; type?: DocTypeParam; audience?: RoleSlug; q?: string } = {}) =>
     withQuery("/resources/technical-library", q),
   stories: () => "/resources/stories",
