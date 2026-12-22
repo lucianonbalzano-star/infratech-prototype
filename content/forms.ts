@@ -202,6 +202,7 @@ export const tradeProgramSteps: FormStep[] = [
     name: "Inquiry",
     fields: [
       { name: "program", label: "Program", type: "select", required: true, options: opts("Preferred Installer Program", "Preferred Builder Program", "Preferred Retailer Program") },
+      { name: "businessType", label: "Business type", type: "select", required: true, options: opts("Dealer", "Distributor", "Wholesaler", "E-commerce") },
       ...shortFields,
       message,
     ],
