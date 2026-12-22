@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
 import { ContentPage } from "@/components/ContentPage";
 import { LunchAndLearnForm, TradeProgramForm } from "@/components/professionals/InquiryForms";
-import { ButtonLink, IllustrativeTag } from "@/components/ui";
-import { courses, programs } from "@/content/professionals";
+import { ButtonLink } from "@/components/ui";
+import { programs } from "@/content/professionals";
 import { href } from "@/lib/routes";
 
 export const metadata: Metadata = { title: "Trade Programs" };
@@ -82,22 +82,6 @@ export default function Page() {
                 </tbody>
               </table>
             </div>
-          ),
-        },
-        {
-          id: "continuing-education",
-          title: "Continuing education",
-          children: (
-            <ul className="border-t border-line">
-              {courses.map((course) => (
-                <li key={course.title} className="border-b border-line py-4">
-                  <h3 className="font-medium">{course.title}</h3>
-                  <p className="text-sm text-muted">
-                    {course.audience} · {course.credit} <IllustrativeTag />
-                  </p>
-                </li>
-              ))}
-            </ul>
           ),
         },
         {
